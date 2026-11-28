@@ -47,6 +47,9 @@ describe('Home Component', () => {
         expect(screen.queryByText(/^\/$/)).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: /View selected work/i })).toHaveAttribute('href', '#projects');
         expect(screen.getByRole('link', { name: /GitHub/i })).toHaveAttribute('href', 'https://github.com/jrudman25');
+        expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/Jordan-Rudman-Software-Engineer.pdf');
+        expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('target', '_blank');
+        expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('rel', 'noopener noreferrer');
         expect(screen.getByRole('link', { name: /Start a conversation/i })).toHaveAttribute('href', 'mailto:jrud25@outlook.com');
     });
 
@@ -78,6 +81,11 @@ describe('Home Component', () => {
         expect(screen.getAllByRole('heading', { level: 3, name: /LivePulse/i })).toHaveLength(1);
         expect(screen.getAllByRole('heading', { level: 3, name: /Guidepost/i })).toHaveLength(1);
         expect(screen.getAllByRole('heading', { level: 3, name: /PixLog/i })).toHaveLength(1);
+        expect(screen.getAllByRole('heading', { level: 3, name: /WeatherNow/i })).toHaveLength(1);
+        expect(document.querySelector('a[href="https://getproofstack.vercel.app/"]')).not.toBeNull();
+        expect(document.querySelector('a[href="https://getproofstack.vercel.app/u/jrudman25"]')).not.toBeNull();
+        expect(screen.getByRole('link', { name: "View Jordan's live profile" })).toHaveAttribute('href', 'https://getproofstack.vercel.app/u/jrudman25');
+        expect(document.querySelector('a[href="https://weathernow-fab1e.web.app/"]')).not.toBeNull();
     });
 
     test('places selected work before about, skills, and contact', () => {
@@ -104,8 +112,8 @@ describe('Home Component', () => {
         const before = (element) => element.compareDocumentPosition(selectedWork) & Node.DOCUMENT_POSITION_FOLLOWING;
 
         expect(screen.getAllByRole('img', { name: 'Jordan Rudman' })).toHaveLength(1);
-        expect(screen.getAllByText('How I think')).toHaveLength(1);
-        expect(before(screen.getByText('How I think'))).toBeTruthy();
+        expect(screen.getAllByText('How I build')).toHaveLength(1);
+        expect(before(screen.getByText('How I build'))).toBeTruthy();
         expect(before(screen.getByRole('img', { name: 'Jordan Rudman' }))).toBeTruthy();
         ['Seattle, WA, USA', 'BS Computer Science + HCI minor, Virginia Tech', 'React, Next.js, Go, TypeScript'].forEach((label) => {
             expect(screen.getAllByText(label)).toHaveLength(1);
@@ -116,7 +124,13 @@ describe('Home Component', () => {
     test('shows the engineering perspective', () => {
         render(<Home />);
 
-        expect(screen.getByText('A computer science foundation, an HCI perspective, and a habit of asking how things could work better.')).toBeInTheDocument();
+        expect(screen.getByText('Start from the user flow, keep backend boundaries clear, and ship working software people can try.')).toBeInTheDocument();
+    });
+
+    test('uses the updated about closing copy', () => {
+        render(<Home />);
+
+        expect(screen.getByText('Most of my recent work sits at the intersection of real-time backends, applied AI pipelines, and fast web interfaces, from Go WebSocket hubs to pgvector retrieval and multi-framework benchmarks.')).toBeInTheDocument();
     });
 
     test('renders skill categories beneath the skills section heading', () => {

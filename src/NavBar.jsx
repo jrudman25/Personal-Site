@@ -80,26 +80,43 @@ const NavBar = () => {
     return (
         <Nav>
             <Box sx={{ display: 'flex', alignItems: 'center', pointerEvents: 'auto' }}>
-                <Link to="/" onClick={handleLogoClick}>
+                <Link
+                    to="/"
+                    onClick={handleLogoClick}
+                    aria-label="Jordan Rudman, home"
+                    style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
+                >
                     <Box
                         component="img"
                         src={myLogo}
-                        alt="Jordan Rudman, home"
-                        sx={{ height: '44px', width: '47px', filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.5))' }}
+                        alt=""
+                        sx={{ height: { xs: '34px', sm: '44px' }, width: { xs: '36px', sm: '47px' }, filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.5))' }}
                     />
+                    <Typography
+                        component="span"
+                        sx={{
+                            color: 'white',
+                            fontWeight: 700,
+                            letterSpacing: '-0.02em',
+                            whiteSpace: 'nowrap',
+                            fontSize: { xs: '0.88rem', sm: '1rem' },
+                            ml: { xs: 1, sm: 1.25 },
+                        }}
+                    >
+                        Jordan Rudman
+                    </Typography>
                 </Link>
             </Box>
 
             {isMobile ? (
-                <Box sx={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Box sx={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 0.5 }}>
                     {activeItem && (
-                        <Typography component="span" sx={{ color: '#FFB84D', fontSize: '0.85rem', fontWeight: 700 }}>
+                        <Typography component="span" sx={{ color: '#FFB84D', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
                             {activeItem.label}
                         </Typography>
                     )}
                     <IconButton
                         size="large"
-                        edge="start"
                         color="inherit"
                         aria-label="Open navigation menu"
                         aria-haspopup="true"

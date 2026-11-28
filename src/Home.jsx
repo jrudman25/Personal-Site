@@ -17,6 +17,7 @@ import LocationOn from '@mui/icons-material/LocationOn';
 import School from '@mui/icons-material/School';
 import Work from '@mui/icons-material/WorkTwoTone';
 import GitHub from '@mui/icons-material/GitHub';
+import Description from '@mui/icons-material/Description';
 import Projects from './Projects';
 import Contact from './Contact';
 import Skills from './Skills';
@@ -280,6 +281,28 @@ const Home = () => {
                             </Button>
                             <Button
                                 variant="outlined"
+                                href="/Jordan-Rudman-Software-Engineer.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                startIcon={<Description />}
+                                sx={{
+                                    color: 'white',
+                                    borderColor: 'rgba(255,255,255,0.24)',
+                                    borderRadius: '999px',
+                                    px: 3,
+                                    py: 1.15,
+                                    fontWeight: 700,
+                                    textTransform: 'none',
+                                    '&:hover': {
+                                        borderColor: 'rgba(255,255,255,0.7)',
+                                        backgroundColor: 'rgba(255,255,255,0.08)',
+                                    },
+                                }}
+                            >
+                                Resume
+                            </Button>
+                            <Button
+                                variant="outlined"
                                 href="mailto:jrud25@outlook.com"
                                 sx={{
                                     color: 'white',
@@ -363,10 +386,10 @@ const Home = () => {
                             }}
                         >
                             <Typography sx={{ fontWeight: 800, mb: 0.5 }}>
-                                How I think
+                                How I build
                             </Typography>
                             <Typography sx={{ color: 'rgba(255,255,255,0.72)', lineHeight: 1.5, fontSize: '0.92rem' }}>
-                                A computer science foundation, an HCI perspective, and a habit of asking how things could work better.
+                                Start from the user flow, keep backend boundaries clear, and ship working software people can try.
                             </Typography>
                         </Paper>
                     </Box>
@@ -421,7 +444,7 @@ const Home = () => {
                                     I like to work on both halves of a product: the systems underneath and the experience on top, whether that means making a real-time feature feel instant, making a complex workflow legible, or deciding what to build when constraints pull in different directions.
                                 </Typography>
                                 <Typography sx={{ lineHeight: 1.8, color: 'rgba(255,255,255,0.82)' }}>
-                                    I'm currently looking for software engineering roles where I can contribute quickly, keep learning from strong teams, and build products people actually want to use.
+                                    Most of my recent work sits at the intersection of real-time backends, applied AI pipelines, and fast web interfaces, from Go WebSocket hubs to pgvector retrieval and multi-framework benchmarks.
                                 </Typography>
                             </Paper>
                         </Grid>

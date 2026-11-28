@@ -54,7 +54,7 @@ const Contact = () => {
                     <Typography
                         component="h2"
                         variant="h4"
-                        sx={{ fontWeight: 850, letterSpacing: '-0.04em', color: 'white', mb: 1 }}
+                        sx={{ fontWeight: 700, letterSpacing: '-0.04em', color: 'white', mb: 1 }}
                     >
                         Have a team, role, or product problem I could help with?
                     </Typography>

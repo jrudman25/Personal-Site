@@ -56,6 +56,8 @@ describe('NavBar Component', () => {
             expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
         });
         expect(screen.getByRole('link', { name: /Blog/i })).toHaveAttribute('href', 'https://dev.to/jrud25');
+        expect(screen.getByText('Jordan Rudman')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Jordan Rudman, home' })).toContainElement(screen.getByText('Jordan Rudman'));
     });
 
     test('reaches the first section button after the logo with the keyboard', () => {

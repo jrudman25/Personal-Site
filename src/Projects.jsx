@@ -7,12 +7,16 @@ import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Collapse from '@mui/material/Collapse';
+import MuiLink from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Launch from '@mui/icons-material/Launch';
 import GitHub from '@mui/icons-material/GitHub';
 import ExpandMore from '@mui/icons-material/ExpandMore';
+import livePulsePreview from './img/livepulse-preview.webp';
+import guidepostPreview from './img/guidepost-preview.webp';
+import proofstackPreview from './img/proofstack-preview.webp';
 
 const Card = styled(Box)({
     borderRadius: '28px',
@@ -134,53 +138,72 @@ const featuredProjects = [
         technologies: ['Go', 'Next.js', 'TypeScript', 'WebSockets', 'Neon', 'Upstash Redis', 'Clerk', 'Ticketmaster API', 'Northflank'],
         background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
         glow: 'linear-gradient(135deg, rgba(80,181,255,0.55) 0%, rgba(116,88,255,0.35) 100%)',
-        eyebrow: 'Full-stack real-time build',
         features: 'JWT-authenticated WebSocket rooms, Redis TTL chat history, event ingestion',
         outcome: 'Real-time event chat',
         summary: 'A live-event chat platform: find an event through Ticketmaster-powered discovery, then join an authenticated room to talk with other fans in real time.',
         standout: 'Go WebSocket hubs manage room connections with Clerk JWT auth, while Redis TTLs keep chat history temporary and Neon stores ingested event data.',
         link: 'https://livepulse-hq.vercel.app/',
         repo: 'https://github.com/jrudman25/LivePulse',
+        image: livePulsePreview,
+        imageWidth: 960,
+        imageHeight: 596,
     },
     {
         title: 'Guidepost',
         technologies: ['Next.js', 'TypeScript', 'Gemini API', 'SerpAPI', 'Supabase', 'Recharts', 'Vercel Cron', 'Vitest'],
         background: 'linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%)',
         glow: 'linear-gradient(135deg, rgba(117,220,255,0.45) 0%, rgba(255,255,255,0.14) 100%)',
-        eyebrow: 'Applied AI workflow',
         features: 'Resume parsing, batch AI scoring, cron search, analytics dashboard',
         outcome: 'Job-search operating system',
-        summary: 'An AI job search manager that parses your resume, discovers listings, scores fit, and tracks applications in one dashboard.',
+        summary: 'An AI job search manager that parses your resume, discovers listings, scores fit, and tracks applications in one dashboard, with a one-click guest demo.',
         standout: 'Runs as an automated pipeline: scheduled SerpAPI discovery, Gemini batch scoring, Supabase RLS persistence, pipeline logs, and database backups.',
         link: 'https://guidepost-ai.vercel.app/',
         repo: 'https://github.com/jrudman25/guidepost',
+        image: guidepostPreview,
+        imageWidth: 960,
+        imageHeight: 501,
     },
     {
         title: 'Proofstack',
         technologies: ['Next.js', 'TypeScript', 'Supabase', 'pgvector', 'Gemini API', 'GitHub OAuth', 'Upstash Redis', 'Tailwind CSS'],
         background: 'linear-gradient(135deg, #3c1f12 0%, #86198f 45%, #f97316 100%)',
         glow: 'linear-gradient(135deg, rgba(134,25,143,0.42) 0%, rgba(255,184,77,0.32) 100%)',
-        eyebrow: 'AI portfolio intelligence',
-        features: 'Repository sync, RAG chat with citations, interview briefings, owner-edited briefs',
+        features: 'Repository sync, portfolio interview briefings, owner-edited briefs, public profile chat with citations',
         outcome: 'GitHub portfolio, explained',
-        summary: 'A GitHub portfolio tool that turns repository history into cited project briefs for interview prep and portfolio exploration.',
-        standout: 'Combines GitHub OAuth sync, dependency-based stack detection, pgvector embeddings, and hybrid RAG chat with enforced citations.',
+        summary: 'A GitHub portfolio tool that turns repository history into interview briefings, owner-curated project briefs, and cited RAG Q&A.',
+        standout: 'Combines GitHub OAuth sync, dependency-based stack detection, pgvector embeddings, hybrid RAG chat with enforced citations, and public portfolio profiles.',
         link: 'https://getproofstack.vercel.app/',
         repo: 'https://github.com/jrudman25/Proofstack',
+        profileLink: 'https://getproofstack.vercel.app/u/jrudman25',
+        profileLinkLabel: "View Jordan's live profile",
+        image: proofstackPreview,
+        imageWidth: 960,
+        imageHeight: 540,
     },
 ];
 
 const moreProjects = [
     {
         title: 'TuneTeaser',
-        description: 'A "Name That Tune" style game where you test your music knowledge against your own Spotify playlists.',
-        technologies: ['React', 'TypeScript', 'Vite', 'Spotify API', 'iTunes API', 'Firebase', 'MUI', 'React Router'],
-        features: 'Spotify login, playlist selection, preview playback, fuzzy matching',
-        outcome: 'Spotify playlist game',
-        highlight: 'A Spotify playlist guessing game for competitive music fans.',
-        standout: 'TuneTeaser blends Spotify playlist ownership with iTunes preview audio, fuzzy answer matching, and dynamic snippet lengths, creating a personalized game loop from music the player already knows.',
+        description: 'A "Name That Tune" style music game built around public Spotify playlists, custom mixes, premade genre and decade playlists, and private online multiplayer rooms.',
+        technologies: ['React', 'TypeScript', 'Vite', 'Firebase', 'Cloud Functions', 'Spotify API', 'iTunes API', 'MUI'],
+        features: 'Online multiplayer rooms, server-run solo rounds, real-time leaderboard, custom & premade playlists, fuzzy matching',
+        outcome: 'Music trivia & multiplayer game',
+        highlight: 'Solo and online multiplayer music guessing with server-run rounds and growing audio snippets.',
+        standout: 'TuneTeaser pairs public Spotify playlist imports and custom mixes with iTunes audio previews, fuzzy title matching, and Firebase Cloud Functions that run rounds, timers, App Check, and leaderboard scoring server-side.',
         link: 'https://tuneteaser.web.app/',
         repo: 'https://github.com/jrudman25/TuneTeaser',
+    },
+    {
+        title: 'WeatherNow',
+        description: 'A multi-framework frontend playground implementing the same live weather app across 13 frameworks so bundle size, build time, lines of code, and throttled render timings can be compared side by side.',
+        technologies: ['React', 'Next.js', 'Svelte', 'Vue', 'Angular', 'Solid', 'Astro', 'Qwik', 'Lit', 'Preact', 'Ember', 'Alpine.js', 'Vite', 'Firebase'],
+        features: '13 framework implementations, shared weather contract & CSS, live bundle/LOC/FCP comparison dashboard',
+        outcome: '13-framework benchmark playground',
+        highlight: 'The same live weather app built 13 ways to compare framework ergonomics and runtime performance.',
+        standout: 'Every stack shares one framework-agnostic data and styling contract while compiling into a single Firebase Hosting comparison site with measured bundle sizes, dependency counts, build times, and Chrome FCP metrics.',
+        link: 'https://weathernow-fab1e.web.app/',
+        repo: 'https://github.com/jrudman25/WeatherNow',
     },
     {
         title: 'BestInSlot',
@@ -208,11 +231,11 @@ const moreProjects = [
     {
         title: 'ScoreSeeker',
         description: 'A sports statistics site for searching teams, viewing schedules, and playing dynamic audio based on match outcomes.',
-        technologies: ['Next.js', 'React', 'TheSportsDB API', 'Tone.js', 'MUI', 'next-themes', 'Netlify', 'Jest'],
-        features: 'Team search fallback, schedule views, outcome-based audio feedback',
+        technologies: ['Next.js', 'React', 'TheSportsDB API', 'Tone.js', 'MUI', 'ISR', 'Netlify', 'Jest'],
+        features: 'Server-rendered team pages with ISR, local 18k-team search fallback, off-season schedule views, outcome-based audio',
         outcome: 'Sports data exploration',
         highlight: 'Sports stats browsing with dynamic audio feedback.',
-        standout: 'ScoreSeeker treats sports data as an interactive media surface, proxying TheSportsDB through secure Next.js routes, using a local team index fallback, and generating Tone.js audio from match outcomes.',
+        standout: 'ScoreSeeker proxies TheSportsDB through server-only Next.js routes, serves incremental static team pages with a bundled local search fallback, and synthesizes Tone.js audio from match outcomes.',
         link: 'https://scoreseeker.netlify.app/',
         repo: 'https://github.com/jrudman25/ScoreSeeker',
     },
@@ -220,10 +243,10 @@ const moreProjects = [
         title: 'AlgoVis',
         description: 'An interactive visualization tool for sorting algorithms, built with modern tooling and smooth animations.',
         technologies: ['React', 'TypeScript', 'Vite', 'HeroUI', 'Tailwind CSS', 'TanStack Router', 'Vitest', 'Cloudflare Pages'],
-        features: 'Bubble sort, merge sort, animated comparisons, routed UI',
+        features: '5 sorting algorithms (bubble, insertion, merge, quick, selection), speed controls, Web Audio pitch tones',
         outcome: 'Algorithm visualization',
         highlight: 'Sorting algorithms made clearer through motion and interaction.',
-        standout: 'AlgoVis makes algorithm behavior tangible with animated comparisons for bubble sort and merge sort, backed by a modern Vite, HeroUI, TanStack Router, and Vitest setup deployed on Cloudflare Pages.',
+        standout: 'AlgoVis visualizes bubble, insertion, merge, quick, and selection sort with animated comparisons and optional Web Audio tones, built with Vite, HeroUI, TanStack Router, and Vitest on Cloudflare Pages.',
         link: 'https://algovis.pages.dev/',
         repo: 'https://github.com/jrudman25/AlgoVis',
     },
@@ -237,32 +260,32 @@ const FeaturedCard = ({ project, open, onToggle, reducedMotion }) => {
 
     return (
         <Card sx={{ gridColumn: { xs: 'span 1', md: 'span 4' } }}>
-            <Visual sx={{ height: 144, background: project.image ? 'transparent' : project.background, p: project.image ? 0 : '1.25rem' }}>
+            <Visual sx={{ height: 168, background: project.image ? 'transparent' : project.background, p: '1.25rem' }}>
                 {project.image ? (
-                    <Box
-                        component="img"
-                        src={project.image}
-                        alt={`${project.title} preview`}
-                        sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    />
+                    <>
+                        <Box
+                            component="img"
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            width={project.imageWidth}
+                            height={project.imageHeight}
+                            loading="lazy"
+                            decoding="async"
+                            sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
+                        />
+                        <Box
+                            sx={{
+                                position: 'absolute',
+                                inset: 0,
+                                zIndex: 1,
+                                background: 'linear-gradient(180deg, rgba(3,0,61,0.58) 0%, rgba(3,0,61,0.12) 45%, rgba(3,0,61,0.52) 100%)',
+                                pointerEvents: 'none',
+                            }}
+                        />
+                    </>
                 ) : (
                     <Glow style={{ background: project.glow }} />
                 )}
-                <Chip
-                    label={project.eyebrow}
-                    size="small"
-                    sx={{
-                        position: 'relative',
-                        zIndex: 1,
-                        color: 'white',
-                        backgroundColor: project.image ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.12)',
-                        backdropFilter: 'blur(8px)',
-                        border: '1px solid rgba(255,255,255,0.16)',
-                        fontWeight: 600,
-                        alignSelf: 'flex-start',
-                        mb: 1.5,
-                    }}
-                />
             </Visual>
             <Overlay>
                 <Typography component="h3" variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>
@@ -349,6 +372,19 @@ const FeaturedCard = ({ project, open, onToggle, reducedMotion }) => {
                         <ExpandMore sx={{ fontSize: 18, transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }} />
                     </DetailsButton>
                 </Box>
+                {project.profileLink && (
+                    <Typography sx={{ mt: 1, fontSize: '0.78rem' }}>
+                        <MuiLink
+                            href={project.profileLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            underline="hover"
+                            sx={{ color: '#FFB84D', fontWeight: 700 }}
+                        >
+                            {project.profileLinkLabel}
+                        </MuiLink>
+                    </Typography>
+                )}
                 <Collapse in={open} timeout={reducedMotion ? 0 : 'auto'}>
                     <Box
                         id={detailsId}

@@ -23,6 +23,9 @@ describe('App Component', () => {
 
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Thoughtful software. From interface to infrastructure.');
         expect(screen.getByRole('main')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content');
+        expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+        expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1');
         expect(screen.getByRole('navigation')).toBeInTheDocument();
         expect(screen.getAllByText(/Selected work/i).length).toBeGreaterThan(0);
     });

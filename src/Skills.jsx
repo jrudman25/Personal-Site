@@ -14,10 +14,10 @@ const violet = { accent: '#C1B4FF', tint: 'rgba(193,180,255,0.10)' };
 
 const skillGroups = [
     { title: 'Languages', icon: Code, ...amber, items: ['TypeScript', 'JavaScript', 'Go', 'Java', 'Python', 'SQL'] },
-    { title: 'Interfaces', icon: Devices, ...cyan, items: ['React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'MUI'] },
-    { title: 'Services & data', icon: Storage, ...violet, items: ['Node.js', 'PostgreSQL', 'Redis', 'Supabase', 'Firebase', 'REST APIs', 'WebSockets'] },
+    { title: 'Interfaces', icon: Devices, ...cyan, items: ['React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'MUI', 'shadcn/ui'] },
+    { title: 'Services & data', icon: Storage, ...violet, items: ['Node.js', 'PostgreSQL', 'Redis', 'Supabase', 'Firebase', 'REST APIs', 'WebSockets', 'OAuth & JWT'] },
     { title: 'Testing', icon: BugReport, ...amber, items: ['Vitest', 'Jest', 'React Testing Library', 'Playwright', 'Testify'] },
-    { title: 'Delivery', icon: RocketLaunch, ...cyan, items: ['Docker', 'GitHub Actions', 'Vercel', 'GCP', 'AWS Lambda'] },
+    { title: 'Delivery', icon: RocketLaunch, ...cyan, items: ['Docker', 'GitHub Actions', 'Vercel', 'GCP / Cloud Functions', 'AWS Lambda'] },
     { title: 'AI integration', icon: AutoAwesome, ...violet, items: ['Gemini API', 'RAG', 'pgvector', 'Structured extraction'] },
 ];
 
@@ -28,15 +28,27 @@ const Skills = () => (
         sx={{ width: '100%', maxWidth: '1180px', mx: 'auto', px: { xs: 2, md: 6 }, boxSizing: 'border-box' }}
     >
         <Typography
+            sx={{
+                color: '#FFB84D',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                mb: 1,
+            }}
+        >
+            Toolkit
+        </Typography>
+        <Typography
             id="skills-heading"
             component="h2"
             variant="h3"
             sx={{
                 color: 'white',
                 fontWeight: 700,
-                letterSpacing: '-0.035em',
-                fontSize: { xs: '2rem', md: '2.5rem' },
-                lineHeight: 1.15,
+                letterSpacing: '-0.04em',
+                fontSize: { xs: '2rem', md: '3rem' },
+                lineHeight: 1.12,
                 textAlign: 'left',
             }}
         >

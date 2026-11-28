@@ -17,7 +17,7 @@ const iconSx = {
     color: 'white',
     transition: 'color 0.3s ease, transform 0.3s ease',
     '&:hover': {
-        color: '#FFA500',
+        color: '#FFB84D',
         transform: 'scale(1.1)',
     },
     '@media (prefers-reduced-motion: reduce)': {
