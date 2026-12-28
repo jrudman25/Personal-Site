@@ -11,6 +11,7 @@ import guidepostPreview from './img/guidepost-preview.webp';
 export const featuredProjects = [
     {
         title: 'LivePulse',
+        simpleSummary: 'Picture everyone at the same concert in one giant group chat. This makes that chat. If your internet drops, it brings you back in and shows you what you missed.',
         tagline: 'Real-time event chat',
         summary: 'Browse upcoming concerts and games, then join a live chat room for each one.',
         evidence: [
@@ -36,6 +37,7 @@ export const featuredProjects = [
     },
     {
         title: 'Proofstack',
+        simpleSummary: "You built something cool, but it's hard to explain. This helper looks at what you made, helps you tell people about it, and points to where it found each answer.",
         tagline: 'Your GitHub work, explained',
         summary: 'Syncs GitHub repositories and helps developers explain them with project briefs, interview briefings, and cited answers.',
         evidence: [
@@ -60,6 +62,7 @@ export const featuredProjects = [
     },
     {
         title: 'SyncEngine',
+        simpleSummary: "Ever watch a video where the words don't match the mouth? This notices, then plays a tiny bit faster or slower until they match. It's like getting back in step with a friend.",
         tagline: 'Audio and video sync lab',
         summary: 'Simulates audio and video drifting out of sync, then corrects playback in real time using only imperfect timing data.',
         evidence: [
@@ -84,6 +87,7 @@ export const featuredProjects = [
     },
     {
         title: 'Guidepost',
+        simpleSummary: 'Finding a job is like a giant treasure hunt. Every day, this helper searches for you, gives each job a score, and tells you why it might be a good match.',
         tagline: 'Automated job search',
         summary: 'Reads a resume, finds matching listings every day, scores them with written reasons, and tracks each application.',
         evidence: [
@@ -111,6 +115,7 @@ export const featuredProjects = [
 export const moreProjects = [
     {
         title: 'TuneTeaser',
+        simpleSummary: 'Listen to a little bit of a song, then guess what it is. Play alone or with friends.',
         summary: 'A music guessing game with solo rounds, a leaderboard, and private multiplayer rooms.',
         details: [
             { label: 'Why it is interesting', text: 'Cloud Functions pick songs, judge guesses, run timers, and award points, so a browser cannot write its own score. App Check guards those functions, and scheduled jobs recover stuck rounds. Guests can play premade playlists.' },
@@ -123,6 +128,7 @@ export const moreProjects = [
     },
     {
         title: 'BestInSlot',
+        simpleSummary: 'Which Minecraft sword is the strongest? This puts them all in order so you can see.',
         summary: 'A Minecraft mod for comparing gear by stats, released for three mod loaders.',
         details: [
             { label: 'Why it is interesting', text: 'Shared sorting and stat logic supports Fabric 26.3, NeoForge 1.21.1, and Forge 1.12.2, each with its own Java version and build. Tagging a release checks that versions match, builds and tests all three, and publishes the JARs.' },
@@ -135,6 +141,7 @@ export const moreProjects = [
     },
     {
         title: 'WeatherNow',
+        simpleSummary: 'I made the same weather app 13 ways to see which was smallest and fastest.',
         summary: 'One weather app built 13 ways, with a side-by-side comparison of size and speed.',
         details: [
             { label: 'Why it is interesting', text: 'Every version shares the same data and styles, so the differences come from the framework. The comparison site reports bundle size, lines of code, build time, and throttled load timings for each one.' },

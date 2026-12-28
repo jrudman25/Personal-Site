@@ -15,6 +15,7 @@ import Launch from '@mui/icons-material/Launch';
 import GitHub from '@mui/icons-material/GitHub';
 import Close from '@mui/icons-material/Close';
 import ExpandMore from '@mui/icons-material/ExpandMore';
+import ProjectDoodle from './ProjectDoodle';
 import { featuredProjects, moreProjects } from './projectData';
 
 const linkIcon = (type) => (type === 'source' ? GitHub : Launch);
@@ -191,6 +192,14 @@ const StackList = ({ project }) => (
     </Box>
 );
 
+/* The normal copy stays in the grid cell while hidden, so cards keep their size when the mode changes. */
+const SwappableCopy = ({ simple, simpleCopy, children }) => (
+    <Box sx={{ display: 'grid', '& > *': { gridArea: '1 / 1', minWidth: 0 } }}>
+        <Box sx={{ visibility: simple ? 'hidden' : 'visible' }}>{children}</Box>
+        {simple && simpleCopy}
+    </Box>
+);
+
 const DetailList = ({ project }) => (
     <Box component="dl" sx={{ m: 0, display: 'grid', gap: 1.5 }}>
         {project.details.map((detail) => (
@@ -321,7 +330,7 @@ const DetailsDialog = ({ project }) => {
     );
 };
 
-const ProjectImage = ({ project, wide, mirrored }) => (
+const ProjectImage = ({ project, wide, mirrored, simple }) => (
     <Box
         sx={{
             gridArea: 'image',
@@ -344,12 +353,13 @@ const ProjectImage = ({ project, wide, mirrored }) => (
             height={project.imageHeight}
             loading="lazy"
             decoding="async"
-            style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'left top' }}
+            style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'left top', visibility: simple ? 'hidden' : 'visible' }}
         />
+        {simple && <ProjectDoodle title={project.title} />}
     </Box>
 );
 
-const FeaturedCard = ({ project, wide, mirrored }) => (
+const FeaturedCard = ({ project, wide, mirrored, simple }) => (
     <Box
         component="article"
         sx={{
@@ -380,7 +390,7 @@ const FeaturedCard = ({ project, wide, mirrored }) => (
             },
         }}
     >
-        <ProjectImage project={project} wide={wide} mirrored={mirrored} />
+        <ProjectImage project={project} wide={wide} mirrored={mirrored} simple={simple} />
         <Box
             sx={{
                 gridArea: 'content',
@@ -397,16 +407,25 @@ const FeaturedCard = ({ project, wide, mirrored }) => (
             <Typography sx={{ color: '#FFB84D', fontSize: '0.9rem', fontWeight: 750, mb: 0.65 }}>
                 {project.tagline}
             </Typography>
-            <Typography sx={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.92rem', lineHeight: 1.48, mb: 1 }}>
-                {project.summary}
-            </Typography>
-            <Box component="ul" aria-label={`Evidence from ${project.title}`} sx={evidenceListSx}>
-                {project.evidence.map((item) => (
-                    <li key={typeof item === 'string' ? item : item.text}>
-                        <EvidenceText project={project} item={item} />
-                    </li>
-                ))}
-            </Box>
+            <SwappableCopy
+                simple={simple}
+                simpleCopy={(
+                    <Typography sx={{ color: 'white', fontSize: { xs: '1.08rem', md: '1.12rem' }, lineHeight: 1.55, mb: 1.1 }}>
+                        {project.simpleSummary}
+                    </Typography>
+                )}
+            >
+                <Typography sx={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.92rem', lineHeight: 1.48, mb: 1 }}>
+                    {project.summary}
+                </Typography>
+                <Box component="ul" aria-label={`Evidence from ${project.title}`} sx={evidenceListSx}>
+                    {project.evidence.map((item) => (
+                        <li key={typeof item === 'string' ? item : item.text}>
+                            <EvidenceText project={project} item={item} />
+                        </li>
+                    ))}
+                </Box>
+            </SwappableCopy>
             <StackList project={project} />
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, alignItems: 'center', mt: 'auto', pt: 1.5 }}>
                 <ProjectLinks project={project} />
@@ -428,7 +447,7 @@ const FeaturedCard = ({ project, wide, mirrored }) => (
     </Box>
 );
 
-const ProjectRow = ({ project }) => {
+const ProjectRow = ({ project, simple }) => {
     const [open, setOpen] = useState(false);
     const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
     const detailsId = useId();
@@ -448,7 +467,7 @@ const ProjectRow = ({ project }) => {
                         {project.title}
                     </Typography>
                     <Typography sx={{ color: 'rgba(255,255,255,0.78)', fontSize: '0.88rem', lineHeight: 1.45, mb: 0.9 }}>
-                        {project.summary}
+                        {simple ? project.simpleSummary : project.summary}
                     </Typography>
                     <StackList project={project} />
                 </Box>
@@ -486,7 +505,7 @@ const ProjectRow = ({ project }) => {
     );
 };
 
-const Projects = () => (
+const Projects = ({ simple = false }) => (
     <>
         <Box
             sx={{
@@ -507,6 +526,7 @@ const Projects = () => (
                     project={project}
                     wide={index === 0 || index === featuredProjects.length - 1}
                     mirrored={index === featuredProjects.length - 1}
+                    simple={simple}
                 />
             ))}
         </Box>
@@ -516,7 +536,7 @@ const Projects = () => (
             </Typography>
             <Box>
                 {moreProjects.map((project) => (
-                    <ProjectRow key={project.title} project={project} />
+                    <ProjectRow key={project.title} project={project} simple={simple} />
                 ))}
             </Box>
             <Box
