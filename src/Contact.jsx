@@ -41,7 +41,7 @@ const Contact = () => {
                 width: '100%',
                 margin: '0 auto',
                 borderRadius: '32px',
-                padding: { xs: '2.5rem 1.5rem', md: '3.5rem' },
+                padding: { xs: '2rem 1.5rem', md: '2.75rem' },
                 background: 'linear-gradient(135deg, rgba(255,184,77,0.16) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.035) 100%)',
                 border: '1px solid rgba(255,255,255,0.14)',
                 color: 'white',
@@ -52,11 +52,12 @@ const Contact = () => {
                 <Box>
                     <EmailIcon sx={{ fontSize: '2.3rem', color: '#FFB84D', mb: 1 }} />
                     <Typography
+                        id="contact-heading"
                         component="h2"
                         variant="h4"
                         sx={{ fontWeight: 700, letterSpacing: '-0.04em', color: 'white', mb: 1 }}
                     >
-                        Have a team, role, or product problem I could help with?
+                        Let's talk about your team
                     </Typography>
                     <Typography
                         variant="body1"
@@ -66,7 +67,7 @@ const Contact = () => {
                             lineHeight: 1.7,
                         }}
                     >
-                        I'm looking for software engineering roles where I can solve useful problems, learn from a strong team, and help turn ideas into working software.
+                        I'm looking for software engineering roles in the Seattle area or remote. Tell me about your team and the problem you're working on.
                     </Typography>
                 </Box>
                 <Box

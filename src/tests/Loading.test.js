@@ -39,6 +39,7 @@ describe('Loading Component', () => {
 
         expect(svg).toBeInTheDocument();
         expect(svg).toHaveAttribute('aria-hidden', 'true');
+        expect(container.querySelector('path')).toHaveAttribute('pathLength', '1');
     });
 
     test('restarts the animation when the replay button is clicked', () => {

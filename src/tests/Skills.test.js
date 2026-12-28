@@ -5,11 +5,11 @@ import Skills from '../Skills';
 
 const expectedGroups = {
     'Languages': ['TypeScript', 'JavaScript', 'Go', 'Java', 'Python', 'SQL'],
-    'Interfaces': ['React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'MUI', 'shadcn/ui'],
-    'Services & data': ['Node.js', 'PostgreSQL', 'Redis', 'Supabase', 'Firebase', 'REST APIs', 'WebSockets', 'OAuth & JWT'],
-    'Testing': ['Vitest', 'Jest', 'React Testing Library', 'Playwright', 'Testify'],
-    'Delivery': ['Docker', 'GitHub Actions', 'Vercel', 'GCP / Cloud Functions', 'AWS Lambda'],
-    'AI integration': ['Gemini API', 'RAG', 'pgvector', 'Structured extraction'],
+    'Frontend': ['React', 'Next.js', 'Vue', 'HTML/CSS', 'Tailwind CSS', 'MUI', 'shadcn/ui'],
+    'Backend & data': ['Node.js', 'PostgreSQL', 'Redis', 'Supabase', 'Firebase', 'REST APIs', 'WebSockets', 'OAuth & JWT'],
+    'Testing': ['Vitest', 'Jest', 'React Testing Library', 'Playwright', 'Go testing (Testify)'],
+    'Cloud & delivery': ['Docker', 'Kubernetes (K3s)', 'Linux', 'GitHub Actions', 'Vercel', 'GCP / Cloud Functions', 'AWS Lambda'],
+    'AI & automation': ['Gemini API', 'RAG', 'pgvector', 'Structured extraction', 'Agent skills'],
 };
 
 describe('Skills Component', () => {
@@ -19,7 +19,8 @@ describe('Skills Component', () => {
         expect(screen.getByRole('region', { name: 'Tools I reach for' })).toBeInTheDocument();
         expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1);
         expect(screen.getByRole('heading', { level: 2, name: 'Tools I reach for' })).toBeInTheDocument();
-        expect(screen.getByText('Toolkit')).toBeInTheDocument();
+        expect(screen.queryByText('Toolkit')).not.toBeInTheDocument();
+        expect(screen.queryByText('The languages and tools behind this work.')).not.toBeInTheDocument();
         expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(Object.keys(expectedGroups).length);
         Object.entries(expectedGroups).forEach(([title, items]) => {
             expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument();

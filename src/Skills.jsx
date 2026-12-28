@@ -14,11 +14,11 @@ const violet = { accent: '#C1B4FF', tint: 'rgba(193,180,255,0.10)' };
 
 const skillGroups = [
     { title: 'Languages', icon: Code, ...amber, items: ['TypeScript', 'JavaScript', 'Go', 'Java', 'Python', 'SQL'] },
-    { title: 'Interfaces', icon: Devices, ...cyan, items: ['React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'MUI', 'shadcn/ui'] },
-    { title: 'Services & data', icon: Storage, ...violet, items: ['Node.js', 'PostgreSQL', 'Redis', 'Supabase', 'Firebase', 'REST APIs', 'WebSockets', 'OAuth & JWT'] },
-    { title: 'Testing', icon: BugReport, ...amber, items: ['Vitest', 'Jest', 'React Testing Library', 'Playwright', 'Testify'] },
-    { title: 'Delivery', icon: RocketLaunch, ...cyan, items: ['Docker', 'GitHub Actions', 'Vercel', 'GCP / Cloud Functions', 'AWS Lambda'] },
-    { title: 'AI integration', icon: AutoAwesome, ...violet, items: ['Gemini API', 'RAG', 'pgvector', 'Structured extraction'] },
+    { title: 'Frontend', icon: Devices, ...cyan, items: ['React', 'Next.js', 'Vue', 'HTML/CSS', 'Tailwind CSS', 'MUI', 'shadcn/ui'] },
+    { title: 'Backend & data', icon: Storage, ...violet, items: ['Node.js', 'PostgreSQL', 'Redis', 'Supabase', 'Firebase', 'REST APIs', 'WebSockets', 'OAuth & JWT'] },
+    { title: 'Testing', icon: BugReport, ...amber, items: ['Vitest', 'Jest', 'React Testing Library', 'Playwright', 'Go testing (Testify)'] },
+    { title: 'Cloud & delivery', icon: RocketLaunch, ...cyan, items: ['Docker', 'Kubernetes (K3s)', 'Linux', 'GitHub Actions', 'Vercel', 'GCP / Cloud Functions', 'AWS Lambda'] },
+    { title: 'AI & automation', icon: AutoAwesome, ...violet, items: ['Gemini API', 'RAG', 'pgvector', 'Structured extraction', 'Agent skills'] },
 ];
 
 const Skills = () => (
@@ -27,18 +27,6 @@ const Skills = () => (
         aria-labelledby="skills-heading"
         sx={{ width: '100%', maxWidth: '1180px', mx: 'auto', px: { xs: 2, md: 6 }, boxSizing: 'border-box' }}
     >
-        <Typography
-            sx={{
-                color: '#FFB84D',
-                fontSize: '0.78rem',
-                fontWeight: 800,
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                mb: 1,
-            }}
-        >
-            Toolkit
-        </Typography>
         <Typography
             id="skills-heading"
             component="h2"
@@ -50,14 +38,10 @@ const Skills = () => (
                 fontSize: { xs: '2rem', md: '3rem' },
                 lineHeight: 1.12,
                 textAlign: 'left',
+                mb: { xs: 2, md: 2.5 },
             }}
         >
             Tools I reach for
-        </Typography>
-        <Typography
-            sx={{ color: 'rgba(255,255,255,0.72)', fontSize: '1rem', lineHeight: 1.65, mt: 1, mb: 3 }}
-        >
-            Some common languages, tools, and practices behind my projects.
         </Typography>
         <Box
             sx={{
@@ -67,7 +51,7 @@ const Skills = () => (
                     sm: 'repeat(2, minmax(0, 1fr))',
                     lg: 'repeat(3, minmax(0, 1fr))',
                 },
-                gap: { xs: 2, md: 2.5 },
+                gap: { xs: 1.1, md: 2 },
             }}
         >
             {skillGroups.map((group, index) => (
@@ -78,7 +62,7 @@ const Skills = () => (
                     sx={{
                         minWidth: 0,
                         boxSizing: 'border-box',
-                        p: { xs: 2.5, md: 3 },
+                        p: { xs: 1.5, md: 2.25 },
                         borderRadius: '24px',
                         border: '1px solid rgba(255,255,255,0.12)',
                         background: `radial-gradient(circle at 100% 0%, ${group.tint}, transparent 65%), rgba(255,255,255,0.025)`,
@@ -92,13 +76,13 @@ const Skills = () => (
                         },
                     }}
                 >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 1.25 }}>
                         <Box
                             sx={{
                                 display: 'grid',
                                 placeItems: 'center',
-                                width: 44,
-                                height: 44,
+                                width: 40,
+                                height: 40,
                                 flex: '0 0 auto',
                                 borderRadius: '14px',
                                 color: group.accent,
@@ -118,7 +102,7 @@ const Skills = () => (
                     <Box
                         component="ul"
                         aria-label={`${group.title} skills`}
-                        sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, m: 0, p: 0, listStyle: 'none' }}
+                        sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.55, m: 0, p: 0, listStyle: 'none' }}
                     >
                         {group.items.map((item) => (
                             <Box

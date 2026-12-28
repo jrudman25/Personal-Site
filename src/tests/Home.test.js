@@ -1,7 +1,7 @@
 /**
  * Home.test.js
- * Tests the Home component
- * @version 2026.05.11
+ * Tests the portfolio home content and hero behavior.
+ * @version 2026.12.23
  */
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
@@ -21,7 +21,7 @@ const mockMatchMedia = (reducedMotion) => {
     }));
 };
 
-describe('Home Component', () => {
+describe('Home', () => {
     let originalMatchMedia;
     let originalScrollIntoView;
 
@@ -38,121 +38,108 @@ describe('Home Component', () => {
         window.matchMedia = originalMatchMedia;
     });
 
-    test('renders the redesigned hero content and primary actions', () => {
+    test('renders the hero copy, portrait, credentials, and actions', () => {
         render(<Home />);
 
-        expect(screen.getAllByText(/I'm Jordan/i).length).toBeGreaterThan(0);
-        expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Thoughtful software. From interface to infrastructure.');
-        expect(screen.queryByText(/^Software Engineer$/i)).not.toBeInTheDocument();
-        expect(screen.queryByText(/^\/$/)).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /View selected work/i })).toHaveAttribute('href', '#projects');
-        expect(screen.getByRole('link', { name: /GitHub/i })).toHaveAttribute('href', 'https://github.com/jrudman25');
+        expect(screen.getByRole('heading', { level: 1, name: 'Software engineer' })).toBeInTheDocument();
+        expect(screen.getByText('I build real-time and AI-assisted products with TypeScript, React, Go, and Postgres. My background in human-computer interaction shapes how I approach engineering.')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /View projects/i })).toHaveAttribute('href', '#projects');
         expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/Jordan-Rudman-Software-Engineer.pdf');
         expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('target', '_blank');
-        expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('rel', 'noopener noreferrer');
-        expect(screen.getByRole('link', { name: /Start a conversation/i })).toHaveAttribute('href', 'mailto:jrud25@outlook.com');
+        expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/jrudman25');
+        expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:jrud25@outlook.com');
+        ['Seattle, WA', 'BS Computer Science + HCI minor, Virginia Tech', 'Open to software engineering roles'].forEach((label) => {
+            expect(screen.getByText(label)).toBeInTheDocument();
+        });
+        expect(screen.getByRole('img', { name: 'Jordan Rudman' })).toBeInTheDocument();
+        expect(screen.queryByText('How I build')).not.toBeInTheDocument();
+        expect(screen.queryByText('I start with what people see, then work back to the API and data behind it.')).not.toBeInTheDocument();
     });
 
-    test('smoothly scrolls to selected work without changing the URL hash', () => {
-        expect(window.location.hash).toBe('');
+    test('exposes a stable greeting while hiding the animated greeting from assistive technology', () => {
         render(<Home />);
 
-        const projects = document.getElementById('projects');
-        fireEvent.click(screen.getByRole('link', { name: /View selected work/i }));
+        const staticGreeting = screen.getByText("Hello, I'm Jordan");
+        expect(staticGreeting).not.toHaveAttribute('aria-hidden');
+        const animatedGreeting = staticGreeting.parentElement.querySelector('[aria-hidden="true"]');
+        expect(animatedGreeting).toBeInTheDocument();
+        expect(animatedGreeting.textContent).toContain("I'm Jordan");
+    });
 
-        expect(projects.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
+    test('smoothly scrolls to projects without changing the URL hash', () => {
+        render(<Home />);
+
+        fireEvent.click(screen.getByRole('link', { name: /View projects/i }));
+
+        expect(document.getElementById('projects').scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
+        expect(document.getElementById('projects')).toHaveFocus();
         expect(window.location.hash).toBe('');
     });
 
-    test('scrolls to selected work without animation when reduced motion is preferred', () => {
+    test('does not intercept a modified click on the hero projects link', () => {
+        render(<Home />);
+
+        fireEvent.click(screen.getByRole('link', { name: /View projects/i }), { ctrlKey: true });
+
+        expect(document.getElementById('projects').scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    test('scrolls to projects without animation when reduced motion is preferred', () => {
         mockMatchMedia(true);
         render(<Home />);
 
-        const projects = document.getElementById('projects');
-        fireEvent.click(screen.getByRole('link', { name: /View selected work/i }));
+        fireEvent.click(screen.getByRole('link', { name: /View projects/i }));
 
-        expect(projects.scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
+        expect(document.getElementById('projects').scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
     });
 
-    test('renders selected work with a semantic section and one heading per project', () => {
+    test('keeps the section order projects, about, skills, contact', () => {
         render(<Home />);
 
-        expect(screen.getByRole('heading', { level: 2, name: /Proof that the ideas ship/i })).toBeInTheDocument();
-        expect(screen.getAllByRole('heading', { level: 3, name: /LivePulse/i })).toHaveLength(1);
-        expect(screen.getAllByRole('heading', { level: 3, name: /Guidepost/i })).toHaveLength(1);
-        expect(screen.getAllByRole('heading', { level: 3, name: /PixLog/i })).toHaveLength(1);
-        expect(screen.getAllByRole('heading', { level: 3, name: /WeatherNow/i })).toHaveLength(1);
-        expect(document.querySelector('a[href="https://getproofstack.vercel.app/"]')).not.toBeNull();
-        expect(document.querySelector('a[href="https://getproofstack.vercel.app/u/jrudman25"]')).not.toBeNull();
-        expect(screen.getByRole('link', { name: "View Jordan's live profile" })).toHaveAttribute('href', 'https://getproofstack.vercel.app/u/jrudman25');
-        expect(document.querySelector('a[href="https://weathernow-fab1e.web.app/"]')).not.toBeNull();
-    });
-
-    test('places selected work before about, skills, and contact', () => {
-        render(<Home />);
-
-        const selectedWork = screen.getByRole('heading', { level: 2, name: /Proof that the ideas ship/i });
-        const about = screen.getByRole('heading', { level: 2, name: /messy middle of product work/i });
-        const skills = screen.getByRole('heading', { level: 2, name: /Tools I reach for/i });
-        const contact = screen.getByRole('heading', { level: 2, name: /Have a team, role, or product problem/i });
+        const projects = screen.getByRole('heading', { level: 2, name: 'Selected work' });
+        const about = screen.getByRole('heading', { level: 2, name: 'About me' });
+        const skills = screen.getByRole('heading', { level: 2, name: 'Tools I reach for' });
+        const contact = screen.getByRole('heading', { level: 2, name: "Let's talk about your team" });
         const follows = (first, second) => first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING;
 
-        expect(follows(selectedWork, about)).toBeTruthy();
+        expect(follows(projects, about)).toBeTruthy();
         expect(follows(about, skills)).toBeTruthy();
         expect(follows(skills, contact)).toBeTruthy();
-        ['Interfaces with intent', 'Systems that respond', 'From idea to release'].forEach((title) => {
-            expect(screen.queryByRole('heading', { name: title })).not.toBeInTheDocument();
-        });
     });
 
-    test('shows one portrait and the credential pills before selected work', () => {
+    test('uses the unified about copy and coding-agent rules link', () => {
         render(<Home />);
 
-        const selectedWork = screen.getByRole('heading', { level: 2, name: /Proof that the ideas ship/i });
-        const before = (element) => element.compareDocumentPosition(selectedWork) & Node.DOCUMENT_POSITION_FOLLOWING;
-
-        expect(screen.getAllByRole('img', { name: 'Jordan Rudman' })).toHaveLength(1);
-        expect(screen.getAllByText('How I build')).toHaveLength(1);
-        expect(before(screen.getByText('How I build'))).toBeTruthy();
-        expect(before(screen.getByRole('img', { name: 'Jordan Rudman' }))).toBeTruthy();
-        ['Seattle, WA, USA', 'BS Computer Science + HCI minor, Virginia Tech', 'React, Next.js, Go, TypeScript'].forEach((label) => {
-            expect(screen.getAllByText(label)).toHaveLength(1);
-            expect(before(screen.getByText(label))).toBeTruthy();
-        });
+        expect(screen.getByRole('heading', { level: 3, name: 'Building and teaching' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 3, name: 'How I work with AI' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 3, name: 'Owning the whole thing' })).toBeInTheDocument();
+        expect(screen.getByText(/I like working directly with the people who use what I build/)).toBeInTheDocument();
+        expect(screen.getByText(/I teach about 50 students a week/)).toBeInTheDocument();
+        expect(screen.getByText(/I also run a Linux cloud server/)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'rules and skills for coding agents' })).toHaveAttribute('href', 'https://github.com/jrudman25/Agent-Skills');
     });
 
-    test('shows the engineering perspective', () => {
+    test('renders the expected compact skill groups without an intro sentence', () => {
         render(<Home />);
 
-        expect(screen.getByText('Start from the user flow, keep backend boundaries clear, and ship working software people can try.')).toBeInTheDocument();
-    });
-
-    test('uses the updated about closing copy', () => {
-        render(<Home />);
-
-        expect(screen.getByText('Most of my recent work sits at the intersection of real-time backends, applied AI pipelines, and fast web interfaces, from Go WebSocket hubs to pgvector retrieval and multi-framework benchmarks.')).toBeInTheDocument();
-    });
-
-    test('renders skill categories beneath the skills section heading', () => {
-        render(<Home />);
-
-        expect(screen.getByRole('heading', { level: 2, name: /Tools I reach for/i })).toBeInTheDocument();
-
-        const region = screen.getByRole('region', { name: /Tools I reach for/i });
-        ['Languages', 'Interfaces', 'Services & data', 'Testing', 'Delivery', 'AI integration'].forEach((title) => {
+        const region = screen.getByRole('region', { name: 'Tools I reach for' });
+        ['Languages', 'Frontend', 'Backend & data', 'Testing', 'Cloud & delivery', 'AI & automation'].forEach((title) => {
             expect(within(region).getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
         });
-        expect(within(region).queryByRole('link')).not.toBeInTheDocument();
+        expect(within(region).queryByText('The languages and tools behind this work.')).not.toBeInTheDocument();
+        expect(within(region).getByText('Vue')).toBeInTheDocument();
+        expect(within(region).getByText('Kubernetes (K3s)')).toBeInTheDocument();
+        expect(within(region).getByText('Linux')).toBeInTheDocument();
+        expect(within(region).getByText('Go testing (Testify)')).toBeInTheDocument();
+        expect(within(region).getByText('Agent skills')).toBeInTheDocument();
     });
 
-    test('renders contact options', () => {
+    test('renders contact copy and actions', () => {
         render(<Home />);
 
-        expect(screen.getByText(/Have a team, role, or product problem/i)).toBeInTheDocument();
-        expect(screen.getByText("I'm looking for software engineering roles where I can solve useful problems, learn from a strong team, and help turn ideas into working software.")).toBeInTheDocument();
+        expect(screen.getByText("I'm looking for software engineering roles in the Seattle area or remote. Tell me about your team and the problem you're working on.")).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Email Jordan/i })).toHaveAttribute('href', 'mailto:jrud25@outlook.com');
         expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/jordan-rudman/');
-        expect(screen.getAllByRole('link', { name: /Download Resume/i })).toHaveLength(1);
         expect(screen.getByRole('link', { name: /Download Resume/i })).toHaveAttribute('href', '/Jordan-Rudman-Software-Engineer.pdf');
     });
 });

@@ -1,86 +1,103 @@
 /**
  * Home.jsx
  * The main single-page layout: Hero, Projects, About, Skills, and Contact sections.
- * @version 2026.10.22
+ * @version 2026.12.23
  */
-import React, { useState, useEffect } from "react";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Chip from "@mui/material/Chip";
-import Button from "@mui/material/Button";
-import Grid from "@mui/material/Grid";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import React, { useState, useEffect } from 'react';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import ArrowForward from '@mui/icons-material/ArrowForward';
-import Terminal from '@mui/icons-material/Terminal';
 import LocationOn from '@mui/icons-material/LocationOn';
 import School from '@mui/icons-material/School';
 import Work from '@mui/icons-material/WorkTwoTone';
 import GitHub from '@mui/icons-material/GitHub';
 import Description from '@mui/icons-material/Description';
+import Email from '@mui/icons-material/Email';
 import Projects from './Projects';
+import About from './About';
 import Contact from './Contact';
 import Skills from './Skills';
 import AnimatedBox from './AnimatedBox';
 import Loading from './Loading';
-import self from './img/myself.jpg';
+import self from './img/myself.webp';
 import scrollToSection from './scrollToSection';
+import visuallyHiddenSx from './visuallyHiddenSx';
 
 const credentials = [
-    { label: 'Seattle, WA, USA', icon: LocationOn },
+    { label: 'Seattle, WA', icon: LocationOn },
     { label: 'BS Computer Science + HCI minor, Virginia Tech', icon: School },
-    { label: 'React, Next.js, Go, TypeScript', icon: Terminal },
-    { label: 'Open to SWE roles', icon: Work },
+    { label: 'Open to software engineering roles', icon: Work },
 ];
 
-const languages = ["Hello", "Hola", "Bonjour", "こんにちは", "안녕하세요", "Ciao", "你好", "привет"];
+const languages = ['Hello', 'Hola', 'Bonjour', 'こんにちは', '안녕하세요', 'Ciao', '你好', 'привет'];
 
-const SectionHeader = ({ eyebrow, title, children, align = 'left' }) => (
-    <Box sx={{ textAlign: { xs: 'center', md: align }, mb: { xs: 3, md: 4 } }}>
-        <Typography
-            sx={{
-                color: '#FFB84D',
-                fontSize: '0.78rem',
-                fontWeight: 800,
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                mb: 1,
-            }}
-        >
-            {eyebrow}
-        </Typography>
-        <Typography
-            component="h2"
-            variant="h3"
-            sx={{
-                color: 'white',
-                fontWeight: 700,
-                letterSpacing: '-0.04em',
-                fontSize: { xs: '2rem', md: '3rem' },
-                lineHeight: 1.12,
-                mb: 1.5,
-            }}
-        >
-            {title}
-        </Typography>
-        <Typography
-            sx={{
-                color: 'rgba(255,255,255,0.72)',
-                fontSize: { xs: '1rem', md: '1.08rem' },
-                lineHeight: 1.7,
-                maxWidth: '700px',
-                mx: { xs: 'auto', md: align === 'center' ? 'auto' : 0 },
-            }}
-        >
-            {children}
-        </Typography>
-    </Box>
-);
+const actionSx = {
+    minHeight: 44,
+    height: 44,
+    boxSizing: 'border-box',
+    minWidth: 0,
+    px: { xs: 1.2, md: 1.75 },
+    py: 0.5,
+    borderRadius: '999px',
+    fontWeight: 700,
+    fontSize: { xs: '0.82rem', md: '0.92rem' },
+    textTransform: 'none',
+    whiteSpace: 'nowrap',
+    lineHeight: 1.2,
+    textAlign: 'center',
+    width: '100%',
+    '@media (min-width:1024px)': {
+        width: 'auto',
+    },
+};
+
+const outlinedActionSx = {
+    ...actionSx,
+    color: 'white',
+    borderColor: 'rgba(255,255,255,0.24)',
+    '&:hover': {
+        borderColor: 'rgba(255,255,255,0.7)',
+        backgroundColor: 'rgba(255,255,255,0.08)',
+    },
+};
+
+const sectionFocusSx = {
+    '&:focus-visible': {
+        outline: '2px solid rgba(255,184,77,0.78)',
+        outlineOffset: '-8px',
+        borderRadius: '12px',
+    },
+};
+
+const projectHeadingSx = {
+    color: 'white',
+    fontWeight: 700,
+    letterSpacing: '-0.04em',
+    fontSize: { xs: '2rem', md: '2.8rem' },
+    lineHeight: 1.12,
+    textAlign: 'left',
+    mb: { xs: 2, md: 2.5 },
+    borderTop: '1px solid rgba(255,255,255,0.16)',
+    pt: { xs: 2, md: 2.5 },
+    position: 'relative',
+    '&::before': {
+        content: '""',
+        position: 'absolute',
+        top: -1,
+        left: 0,
+        width: 56,
+        height: 2,
+        backgroundColor: '#FFB84D',
+    },
+};
 
 const Home = () => {
     const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-    const [displayedGreeting, setDisplayedGreeting] = useState("");
+    const [displayedGreeting, setDisplayedGreeting] = useState('');
     const greetingText = prefersReducedMotion ? languages[0] : displayedGreeting;
+    const showWorkArrow = useMediaQuery('(min-width:600px)');
 
     useEffect(() => {
         if (prefersReducedMotion) {
@@ -98,7 +115,7 @@ const Home = () => {
                 return;
             }
             timeoutId = setTimeout(() => {
-                setDisplayedGreeting("");
+                setDisplayedGreeting('');
                 languageIndex = (languageIndex + 1) % languages.length;
                 typeGreeting(0);
             }, 1800);
@@ -119,7 +136,6 @@ const Home = () => {
                 overflow: 'hidden',
             }}
         >
-
             {/* ─── HERO ─── */}
             <AnimatedBox
                 id="hero"
@@ -129,8 +145,8 @@ const Home = () => {
                     maxWidth: '1180px',
                     mx: 'auto',
                     px: { xs: 2, md: 6 },
-                    pt: { xs: 2, md: 3 },
-                    pb: { xs: 4, md: 5 },
+                    pt: { xs: 0.5, md: 1 },
+                    pb: { xs: 1.5, md: 3 },
                     boxSizing: 'border-box',
                     animation: 'none',
                 }}
@@ -141,7 +157,7 @@ const Home = () => {
                         width: { xs: 200, md: 340 },
                         height: { xs: 200, md: 340 },
                         right: { xs: '-100px', md: '6%' },
-                        top: { xs: '0%', md: '0%' },
+                        top: 0,
                         borderRadius: '50%',
                         background: 'radial-gradient(circle, rgba(255,184,77,0.14) 0%, rgba(255,184,77,0.04) 45%, transparent 70%)',
                         filter: 'blur(4px)',
@@ -151,13 +167,16 @@ const Home = () => {
                 <Box
                     sx={{
                         display: 'grid',
-                        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 7fr) minmax(0, 5fr)' },
                         gridTemplateAreas: {
-                            xs: '"copy" "portrait"',
-                            md: '"copy portrait"',
+                            xs: '"copy copy" "credentials portrait"',
+                            md: '"copy portrait" "credentials portrait"',
                         },
-                        columnGap: { xs: 0, md: 6 },
-                        rowGap: 5,
+                        gridTemplateColumns: {
+                            xs: 'minmax(0,1fr) 124px',
+                            md: 'minmax(0, 1fr) clamp(260px, 29vw, 350px)',
+                        },
+                        columnGap: { xs: 1.5, md: 4 },
+                        rowGap: { xs: 1.5, md: 2 },
                         alignItems: 'center',
                         width: '100%',
                         maxWidth: '1180px',
@@ -166,31 +185,30 @@ const Home = () => {
                         zIndex: 1,
                     }}
                 >
-                    <Box sx={{ gridArea: 'copy', minWidth: 0 }}>
+                    <Box sx={{ gridArea: 'copy', minWidth: 0, alignSelf: 'end' }}>
                         <Typography
+                            component="p"
                             sx={{
                                 color: '#FFB84D',
                                 fontSize: { xs: '0.72rem', sm: '0.78rem', md: '0.82rem' },
                                 fontWeight: 800,
                                 letterSpacing: { xs: '0.13em', sm: '0.18em', md: '0.2em' },
                                 textTransform: 'uppercase',
-                                mb: 2,
+                                mb: 1,
                                 minHeight: '1.35rem',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 1,
-                                maxWidth: '100%',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
                             }}
                         >
+                            <Box component="span" sx={visuallyHiddenSx}>Hello, I'm Jordan</Box>
                             <Box
                                 component="span"
+                                aria-hidden="true"
                                 sx={{
                                     display: 'inline-grid',
                                     gridTemplateAreas: '"text"',
-                                    flex: '0 0 auto',
                                     textAlign: 'left',
+                                    maxWidth: '100%',
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
                                 }}
                             >
                                 <Box component="span" sx={{ gridArea: 'text', visibility: 'hidden' }}>
@@ -205,45 +223,58 @@ const Home = () => {
                             variant="h1"
                             sx={{
                                 color: 'white',
-                                fontSize: { xs: '2rem', sm: '3.4rem', md: '3.5rem' },
+                                fontSize: { xs: '1.95rem', sm: '3rem', md: 'clamp(2.75rem, 4.7vw, 3.45rem)' },
                                 fontWeight: 700,
-                                letterSpacing: '-0.035em',
-                                lineHeight: 1.08,
-                                maxWidth: '820px',
+                                letterSpacing: '-0.04em',
+                                lineHeight: 1.04,
+                                maxWidth: '720px',
                                 textWrap: 'balance',
-                                mb: 2,
+                                mb: { xs: 1.25, md: 1.75 },
                             }}
                         >
-                            Thoughtful software. From interface to infrastructure.
+                            Software engineer
                         </Typography>
                         <Typography
                             sx={{
-                                color: 'rgba(255,255,255,0.76)',
-                                fontSize: { xs: '1rem', md: '1.1rem' },
-                                lineHeight: 1.65,
-                                maxWidth: '620px',
-                                mb: 2,
+                                color: 'rgba(255,255,255,0.78)',
+                                fontSize: { xs: '0.9rem', md: '1.04rem' },
+                                lineHeight: { xs: 1.45, md: 1.55 },
+                                maxWidth: '650px',
+                                mb: { xs: 1.25, md: 1.5 },
                             }}
                         >
-                            I'm a software engineer building interactive applications, real-time systems, and AI-powered tools.
+                            I build real-time and AI-assisted products with TypeScript, React, Go, and Postgres. My background in human-computer interaction shapes how I approach engineering.
                         </Typography>
-                        <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
+                        <Box
+                            sx={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                                gap: 1,
+                                alignItems: 'center',
+                                maxWidth: '420px',
+                                '@media (min-width:1024px)': {
+                                    display: 'flex',
+                                    maxWidth: 'none',
+                                    flexWrap: 'wrap',
+                                },
+                            }}
+                        >
                             <Button
                                 variant="contained"
                                 href="#projects"
                                 onClick={(event) => {
+                                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) {
+                                        return;
+                                    }
                                     event.preventDefault();
                                     scrollToSection('projects', prefersReducedMotion);
                                 }}
-                                endIcon={<ArrowForward />}
+                                endIcon={showWorkArrow ? <ArrowForward sx={{ fontSize: 18 }} /> : undefined}
                                 sx={{
+                                    ...actionSx,
                                     backgroundColor: '#FFB84D',
                                     color: '#120C02',
-                                    borderRadius: '999px',
-                                    px: 3,
-                                    py: 1.15,
                                     fontWeight: 800,
-                                    textTransform: 'none',
                                     transition: 'transform 0.2s ease, background-color 0.2s ease',
                                     '&:hover': {
                                         backgroundColor: '#FFD18A',
@@ -255,153 +286,111 @@ const Home = () => {
                                     },
                                 }}
                             >
-                                View selected work
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                href="https://github.com/jrudman25"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                startIcon={<GitHub />}
-                                sx={{
-                                    color: 'white',
-                                    borderColor: 'rgba(255,255,255,0.24)',
-                                    borderRadius: '999px',
-                                    px: 3,
-                                    py: 1.15,
-                                    fontWeight: 700,
-                                    textTransform: 'none',
-                                    '&:hover': {
-                                        borderColor: 'rgba(255,255,255,0.7)',
-                                        backgroundColor: 'rgba(255,255,255,0.08)',
-                                    },
-                                }}
-                            >
-                                GitHub
+                                View projects
                             </Button>
                             <Button
                                 variant="outlined"
                                 href="/Jordan-Rudman-Software-Engineer.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                startIcon={<Description />}
-                                sx={{
-                                    color: 'white',
-                                    borderColor: 'rgba(255,255,255,0.24)',
-                                    borderRadius: '999px',
-                                    px: 3,
-                                    py: 1.15,
-                                    fontWeight: 700,
-                                    textTransform: 'none',
-                                    '&:hover': {
-                                        borderColor: 'rgba(255,255,255,0.7)',
-                                        backgroundColor: 'rgba(255,255,255,0.08)',
-                                    },
-                                }}
+                                startIcon={<Description sx={{ fontSize: 18 }} />}
+                                sx={outlinedActionSx}
                             >
                                 Resume
                             </Button>
                             <Button
                                 variant="outlined"
-                                href="mailto:jrud25@outlook.com"
-                                sx={{
-                                    color: 'white',
-                                    borderColor: 'rgba(255,255,255,0.24)',
-                                    borderRadius: '999px',
-                                    px: 3,
-                                    py: 1.15,
-                                    fontWeight: 700,
-                                    textTransform: 'none',
-                                    '&:hover': {
-                                        borderColor: 'rgba(255,255,255,0.7)',
-                                        backgroundColor: 'rgba(255,255,255,0.08)',
-                                    },
-                                }}
+                                href="https://github.com/jrudman25"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                startIcon={<GitHub sx={{ fontSize: 18 }} />}
+                                sx={outlinedActionSx}
                             >
-                                Start a conversation
+                                GitHub
                             </Button>
-                        </Box>
-                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 3 }}>
-                            {credentials.map((item) => (
-                                <Chip
-                                    key={item.label}
-                                    icon={React.createElement(item.icon, { sx: { color: 'rgba(255,255,255,0.72) !important' } })}
-                                    label={item.label}
-                                    sx={{
-                                        color: 'rgba(255,255,255,0.78)',
-                                        backgroundColor: 'rgba(255,255,255,0.06)',
-                                        border: '1px solid rgba(255,255,255,0.1)',
-                                        backdropFilter: 'blur(12px)',
-                                    }}
-                                />
-                            ))}
+                            <Button
+                                variant="outlined"
+                                href="mailto:jrud25@outlook.com"
+                                startIcon={<Email sx={{ fontSize: 18 }} />}
+                                sx={outlinedActionSx}
+                            >
+                                Email
+                            </Button>
                         </Box>
                     </Box>
                     <Box
                         sx={{
+                            gridArea: 'credentials',
+                            alignSelf: { xs: 'center', md: 'start' },
+                            minWidth: 0,
+                            display: 'flex',
+                            flexDirection: { xs: 'column', md: 'row' },
+                            flexWrap: 'wrap',
+                            gap: { xs: 0.75, md: 2 },
+                            color: 'rgba(255,255,255,0.76)',
+                        }}
+                    >
+                        {credentials.map((item) => (
+                            <Box key={item.label} sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.65, minWidth: 0 }}>
+                                {React.createElement(item.icon, {
+                                    'aria-hidden': true,
+                                    sx: { color: '#FFB84D', fontSize: 18, flex: '0 0 auto', mt: '1px' },
+                                })}
+                                <Typography sx={{ fontSize: { xs: '0.78rem', md: '0.88rem' }, lineHeight: 1.32, overflowWrap: 'anywhere' }}>
+                                    {item.label}
+                                </Typography>
+                            </Box>
+                        ))}
+                    </Box>
+                    <Box
+                        sx={{
                             gridArea: 'portrait',
+                            justifySelf: { xs: 'end', md: 'center' },
                             position: 'relative',
+                            width: { xs: 116, md: 'min(100%, 330px)' },
                             border: '1px solid rgba(255,255,255,0.14)',
-                            borderRadius: '34px',
-                            p: { xs: 2, md: 2.5 },
+                            borderRadius: { xs: '18px', md: '30px' },
+                            p: { xs: 0.25, md: 1.25 },
+                            boxSizing: 'border-box',
                             background: 'linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.025))',
                             boxShadow: '0 28px 80px rgba(0,0,0,0.34)',
-                            transform: { xs: 'none', md: 'scale(0.8) rotate(2deg)' },
+                            transform: { xs: 'none', md: 'rotate(2deg)' },
                         }}
                     >
                         <Loading />
                         <Box
                             component="img"
                             src={self}
-                            width={1748}
-                            height={2003}
+                            width={800}
+                            height={917}
                             loading="eager"
                             alt="Jordan Rudman"
                             sx={{
                                 width: '100%',
                                 height: 'auto',
-                                aspectRatio: '1748 / 2003',
+                                aspectRatio: '800 / 917',
                                 display: 'block',
-                                borderRadius: '24px',
+                                borderRadius: { xs: '14px', md: '22px' },
                                 filter: 'saturate(0.92) contrast(1.04)',
                                 position: 'relative',
                                 zIndex: 1,
                             }}
                         />
-                        <Paper
-                            elevation={0}
-                            sx={{
-                                position: { xs: 'relative', md: 'absolute' },
-                                left: { md: '32px' },
-                                right: { md: '32px' },
-                                bottom: { md: '32px' },
-                                mt: { xs: 2, md: 0 },
-                                p: 2,
-                                borderRadius: '18px',
-                                color: 'white',
-                                background: 'rgba(3,0,61,0.84)',
-                                border: '1px solid rgba(255,255,255,0.12)',
-                                backdropFilter: 'blur(16px)',
-                                zIndex: 3,
-                            }}
-                        >
-                            <Typography sx={{ fontWeight: 800, mb: 0.5 }}>
-                                How I build
-                            </Typography>
-                            <Typography sx={{ color: 'rgba(255,255,255,0.72)', lineHeight: 1.5, fontSize: '0.92rem' }}>
-                                Start from the user flow, keep backend boundaries clear, and ship working software people can try.
-                            </Typography>
-                        </Paper>
                     </Box>
                 </Box>
             </AnimatedBox>
 
             {/* ─── PROJECTS ─── */}
-            <Box id="projects" sx={{ width: '100%', scrollMarginTop: '120px', mb: { xs: 8, md: 12 } }}>
+            <Box
+                id="projects"
+                tabIndex={-1}
+                aria-labelledby="projects-heading"
+                sx={{ width: '100%', scrollMarginTop: '96px', mb: { xs: 4, md: 5 }, ...sectionFocusSx }}
+            >
                 <AnimatedBox sx={{ maxWidth: '1180px', mx: 'auto', px: { xs: 2, md: 6 }, boxSizing: 'border-box' }}>
-                    <SectionHeader eyebrow="Selected work" title="Proof that the ideas ship">
-                        Selected projects across real-time systems, AI workflows, and interactive experiences.
-                    </SectionHeader>
+                    <Typography id="projects-heading" component="h2" variant="h3" sx={projectHeadingSx}>
+                        Selected work
+                    </Typography>
                 </AnimatedBox>
                 <Projects />
             </Box>
@@ -409,56 +398,40 @@ const Home = () => {
             {/* ─── ABOUT ─── */}
             <Box
                 id="about"
+                tabIndex={-1}
+                aria-labelledby="about-heading"
                 sx={{
                     width: '100%',
                     maxWidth: '1180px',
-                    margin: { xs: '0 auto 5rem auto', md: '0 auto 7rem auto' },
+                    margin: { xs: '0 auto 3.5rem auto', md: '0 auto 4.5rem auto' },
                     px: { xs: 2, md: 6 },
                     boxSizing: 'border-box',
-                    scrollMarginTop: '120px',
+                    scrollMarginTop: '96px',
+                    ...sectionFocusSx,
                 }}
             >
                 <AnimatedBox>
-                    <Grid container spacing={{ xs: 3, md: 6 }} alignItems="flex-start">
-                        <Grid item xs={12} md={5}>
-                            <SectionHeader eyebrow="Approach" title="I like the messy middle of product work">
-                                The part where user needs, system constraints, and visual polish all compete for attention is where I do my best work.
-                            </SectionHeader>
-                        </Grid>
-                        <Grid item xs={12} md={7}>
-                            <Paper
-                                elevation={0}
-                                sx={{
-                                    boxSizing: 'border-box',
-                                    p: { xs: 2.5, md: 4 },
-                                    borderRadius: '28px',
-                                    color: 'white',
-                                    background: 'rgba(255,255,255,0.065)',
-                                    border: '1px solid rgba(255,255,255,0.12)',
-                                }}
-                            >
-                                <Typography sx={{ mb: 2, lineHeight: 1.8, color: 'rgba(255,255,255,0.82)' }}>
-                                    I'm Jordan Rudman, a Seattle-based software engineer with a BS in Computer Science and a minor in Human-Computer Interaction from Virginia Tech.
-                                </Typography>
-                                <Typography sx={{ mb: 2, lineHeight: 1.8, color: 'rgba(255,255,255,0.82)' }}>
-                                    I like to work on both halves of a product: the systems underneath and the experience on top, whether that means making a real-time feature feel instant, making a complex workflow legible, or deciding what to build when constraints pull in different directions.
-                                </Typography>
-                                <Typography sx={{ lineHeight: 1.8, color: 'rgba(255,255,255,0.82)' }}>
-                                    Most of my recent work sits at the intersection of real-time backends, applied AI pipelines, and fast web interfaces, from Go WebSocket hubs to pgvector retrieval and multi-framework benchmarks.
-                                </Typography>
-                            </Paper>
-                        </Grid>
-                    </Grid>
+                    <About />
                 </AnimatedBox>
             </Box>
 
             {/* ─── SKILLS ─── */}
-            <Box id="skills" sx={{ width: '100%', scrollMarginTop: '120px', mb: { xs: 7, md: 10 } }}>
+            <Box
+                id="skills"
+                tabIndex={-1}
+                aria-labelledby="skills-heading"
+                sx={{ width: '100%', scrollMarginTop: '96px', mb: { xs: 4, md: 5 }, ...sectionFocusSx }}
+            >
                 <Skills />
             </Box>
 
             {/* ─── CONTACT ─── */}
-            <Box id="contact" sx={{ width: '100%', mb: 5, px: { xs: 2, md: 6 }, boxSizing: 'border-box', scrollMarginTop: '120px' }}>
+            <Box
+                id="contact"
+                tabIndex={-1}
+                aria-labelledby="contact-heading"
+                sx={{ width: '100%', mb: 3, px: { xs: 2, md: 6 }, boxSizing: 'border-box', scrollMarginTop: '96px', ...sectionFocusSx }}
+            >
                 <Contact />
             </Box>
         </Box>

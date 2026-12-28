@@ -10,6 +10,7 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import Check from '@mui/icons-material/Check';
 import ContentCopy from '@mui/icons-material/ContentCopy';
+import visuallyHiddenSx from './visuallyHiddenSx';
 
 const EMAIL_ADDRESS = 'jrud25@outlook.com';
 
@@ -81,6 +82,10 @@ const EmailAction = () => {
                     '&:hover': {
                         backgroundColor: 'rgba(255,255,255,0.12)',
                     },
+                    '&.Mui-focusVisible, &:focus-visible': {
+                        outline: '2px solid #FFB84D',
+                        outlineOffset: '-2px',
+                    },
                 }}
             >
                 Email Jordan
@@ -98,7 +103,8 @@ const EmailAction = () => {
                     aria-label="Copy email address"
                     onClick={handleCopy}
                     sx={{
-                        width: 36,
+                        width: 44,
+                        minHeight: 44,
                         borderRadius: 0,
                         color: 'white',
                         '&:hover': {
@@ -117,17 +123,7 @@ const EmailAction = () => {
             </Tooltip>
             {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role */}
             <Box component="span" role="status"
-                sx={{
-                    position: 'absolute',
-                    width: '1px',
-                    height: '1px',
-                    overflow: 'hidden',
-                    clip: 'rect(0 0 0 0)',
-                    whiteSpace: 'nowrap',
-                    margin: '-1px',
-                    padding: 0,
-                    border: 0,
-                }}
+                sx={visuallyHiddenSx}
             >
                 {status === 'copied' ? 'Email address copied' : status === 'failed' ? "Couldn't copy the email address" : ''}
             </Box>
