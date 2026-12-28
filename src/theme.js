@@ -19,6 +19,18 @@ const theme = createTheme({
         body2: { lineHeight: 1.6 },
         button: { fontWeight: 700, textTransform: 'none' },
     },
+    components: {
+        MuiButtonBase: {
+            styleOverrides: {
+                root: {
+                    '&.Mui-focusVisible, &:focus-visible': {
+                        outline: '2px solid #FFB84D',
+                        outlineOffset: '2px',
+                    },
+                },
+            },
+        },
+    },
 });
 
 export default theme;

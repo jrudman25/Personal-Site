@@ -1,9 +1,9 @@
 /**
  * NavBar.jsx
- * The navigation bar at the top of the screen with my logo and scroll-based section links.
- * @version 2026.10.21
+ * The navigation bar with the logo and scroll-based section links.
+ * @version 2026.12.23
  */
-import React, { useId, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
@@ -14,8 +14,7 @@ import { useTheme } from '@mui/material/styles';
 import MenuIcon from '@mui/icons-material/Menu';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { Nav } from './NavBarElement';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import myLogo from './img/JRlogo4.png';
+import myLogo from './img/JRlogo4.webp';
 import scrollToSection from './scrollToSection';
 import useActiveSection from './useActiveSection';
 import './NavBar.css';
@@ -23,8 +22,6 @@ import './NavBar.css';
 const sectionIds = ['projects', 'about', 'skills', 'contact'];
 
 const NavBar = () => {
-    const location = useLocation();
-    const navigate = useNavigate();
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
     const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -32,31 +29,20 @@ const NavBar = () => {
     const [anchorEl, setAnchorEl] = useState(null);
     const menuOpen = Boolean(anchorEl);
     const mobileMenuId = useId();
-    const activeId = useActiveSection(sectionIds, location.pathname === '/');
+    const activeId = useActiveSection(sectionIds);
+    const pendingSectionRef = useRef(null);
 
-    const scrollTo = (id) => {
-        const doScroll = () => {
-            scrollToSection(id, prefersReducedMotion);
-        };
+    const isModifiedClick = (event) => event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0;
 
-        if (location.pathname !== '/') {
-            navigate('/');
-            setTimeout(doScroll, 100);
-        } else {
-            doScroll();
+    const handleLogoClick = (event) => {
+        if (isModifiedClick(event)) {
+            return;
         }
-    };
-
-    const handleLogoClick = (e) => {
-        e.preventDefault();
-        if (location.pathname !== '/') {
-            navigate('/');
-        } else {
-            const scrollContainer = document.getElementById('app-scroll-container');
-            if (scrollContainer) {
-                scrollContainer.scrollTo({ top: 0, behavior: scrollBehavior });
-            }
+        event.preventDefault();
+        if (window.location.hash) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
         }
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
     };
 
     const handleMenuOpen = (event) => {
@@ -68,23 +54,46 @@ const NavBar = () => {
     };
 
     const navItems = [
-        { label: 'Projects', id: 'projects', action: () => scrollTo('projects') },
-        { label: 'About', id: 'about', action: () => scrollTo('about') },
-        { label: 'Skills', id: 'skills', action: () => scrollTo('skills') },
-        { label: 'Contact', id: 'contact', action: () => scrollTo('contact') },
+        { label: 'Projects', id: 'projects' },
+        { label: 'About', id: 'about' },
+        { label: 'Skills', id: 'skills' },
+        { label: 'Contact', id: 'contact' },
         { label: 'Blog', href: 'https://dev.to/jrud25', external: true },
     ];
 
     const activeItem = navItems.find((item) => item.id && item.id === activeId);
 
+    const handleSectionClick = (event, id) => {
+        if (isModifiedClick(event)) {
+            return;
+        }
+        event.preventDefault();
+        scrollToSection(id, prefersReducedMotion);
+    };
+
+    const handleMobileSectionClick = (event, id) => {
+        event.preventDefault();
+        pendingSectionRef.current = id;
+        handleMenuClose();
+    };
+
+    const handleMenuExited = () => {
+        const id = pendingSectionRef.current;
+        pendingSectionRef.current = null;
+        if (id) {
+            scrollToSection(id, prefersReducedMotion);
+        }
+    };
+
     return (
         <Nav>
             <Box sx={{ display: 'flex', alignItems: 'center', pointerEvents: 'auto' }}>
-                <Link
-                    to="/"
+                <Box
+                    component="a"
+                    href="/"
                     onClick={handleLogoClick}
                     aria-label="Jordan Rudman, home"
-                    style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
+                    sx={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', minHeight: 44 }}
                 >
                     <Box
                         component="img"
@@ -105,7 +114,7 @@ const NavBar = () => {
                     >
                         Jordan Rudman
                     </Typography>
-                </Link>
+                </Box>
             </Box>
 
             {isMobile ? (
@@ -123,7 +132,7 @@ const NavBar = () => {
                         aria-expanded={menuOpen ? 'true' : undefined}
                         aria-controls={menuOpen ? mobileMenuId : undefined}
                         onClick={handleMenuOpen}
-                        sx={{ color: 'white' }}
+                        sx={{ color: 'white', minWidth: 44, minHeight: 44 }}
                     >
                         <MenuIcon />
                     </IconButton>
@@ -132,6 +141,8 @@ const NavBar = () => {
                         anchorEl={anchorEl}
                         open={menuOpen}
                         onClose={handleMenuClose}
+                        TransitionProps={{ onExited: handleMenuExited }}
+                        disableScrollLock
                         sx={{
                             mt: 1,
                             '& .MuiPaper-root': {
@@ -144,25 +155,32 @@ const NavBar = () => {
                         {navItems.map((item) => (
                             <MenuItem
                                 key={item.label}
+                                component="a"
+                                href={item.external ? item.href : `#${item.id}`}
+                                target={item.external ? '_blank' : undefined}
+                                rel={item.external ? 'noopener noreferrer' : undefined}
                                 selected={Boolean(item.id) && item.id === activeId}
                                 aria-current={item.id && item.id === activeId ? 'location' : undefined}
                                 sx={{
+                                    minHeight: 44,
                                     '&.Mui-selected, &.Mui-selected:hover': {
                                         backgroundColor: 'rgba(255,184,77,0.12)',
                                         color: '#FFB84D',
                                     },
                                 }}
-                                onClick={() => {
-                                    handleMenuClose();
-                                    if (item.external) {
-                                        window.open(item.href, '_blank', 'noopener,noreferrer');
-                                    } else {
-                                        item.action();
+                                onClick={(event) => {
+                                    if (isModifiedClick(event)) {
+                                        return;
                                     }
+                                    if (item.external) {
+                                        handleMenuClose();
+                                        return;
+                                    }
+                                    handleMobileSectionClick(event, item.id);
                                 }}
                             >
                                 <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
-                                    <Typography textAlign="center">{item.label}</Typography>
+                                    <Typography component="span">{item.label}</Typography>
                                     {item.external && <OpenInNewIcon sx={{ fontSize: '0.9rem' }} />}
                                 </Box>
                             </MenuItem>
@@ -182,12 +200,11 @@ const NavBar = () => {
                         ) : (
                             <Box
                                 key={item.label}
-                                component="button"
-                                type="button"
-                                onClick={item.action}
+                                component="a"
+                                href={`#${item.id}`}
+                                onClick={(event) => handleSectionClick(event, item.id)}
                                 aria-current={item.id === activeId ? 'location' : undefined}
                                 className="nav-link"
-                                sx={{ cursor: 'pointer', border: 0, backgroundColor: 'transparent', font: 'inherit' }}
                             >
                                 <Typography className="nav" component="span">{item.label}</Typography>
                             </Box>

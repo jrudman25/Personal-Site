@@ -4,7 +4,10 @@
  * @version 2026.10.21
  */
 const scrollToSection = (id, prefersReducedMotion) => {
-    document.getElementById(id)?.scrollIntoView({
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
 };

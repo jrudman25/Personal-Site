@@ -3,41 +3,51 @@ import { useEffect, useRef, useState } from 'react';
 const ACTIVATION_OFFSET = 120;
 const ACTIVATION_TOLERANCE = 1;
 const BOTTOM_TOLERANCE = 2;
+const SECTION_SCROLL_MARGIN_TOP = 96;
+const REQUESTED_SECTION_MIN_TOP = SECTION_SCROLL_MARGIN_TOP - BOTTOM_TOLERANCE;
 
-const useActiveSection = (sectionIds, enabled = true) => {
+const useActiveSection = (sectionIds) => {
     const [activeId, setActiveId] = useState(null);
     const activeRef = useRef(null);
 
     useEffect(() => {
-        if (!enabled) {
-            return undefined;
-        }
-
-        const root = document.getElementById('app-scroll-container');
-        if (!root) {
-            return undefined;
-        }
-
         let frame = null;
+        let requestedId = null;
+        let wasAtBottom = false;
 
         const update = () => {
             frame = null;
-            const line = root.getBoundingClientRect().top + ACTIVATION_OFFSET;
             const available = sectionIds
                 .map((id) => document.getElementById(id))
                 .filter(Boolean);
             let next = null;
 
             available.forEach((element) => {
-                if (element.getBoundingClientRect().top <= line + ACTIVATION_TOLERANCE) {
+                if (element.getBoundingClientRect().top <= ACTIVATION_OFFSET + ACTIVATION_TOLERANCE) {
                     next = element.id;
                 }
             });
 
-            const atBottom = root.scrollHeight > root.clientHeight
-                && root.scrollTop + root.clientHeight >= root.scrollHeight - BOTTOM_TOLERANCE;
+            const documentHeight = Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0);
+            const atBottom = documentHeight > window.innerHeight
+                && window.scrollY + window.innerHeight >= documentHeight - BOTTOM_TOLERANCE;
+            const requested = available.find((element) => element.id === requestedId);
+
+            if (requested && requested.getBoundingClientRect().top < REQUESTED_SECTION_MIN_TOP) {
+                requestedId = null;
+            }
+
             if (atBottom && available.length > 0) {
-                next = available[available.length - 1].id;
+                const activeRequest = available.find((element) => element.id === requestedId);
+                next = activeRequest && activeRequest.getBoundingClientRect().top >= REQUESTED_SECTION_MIN_TOP
+                    ? activeRequest.id
+                    : available[available.length - 1].id;
+                wasAtBottom = true;
+            } else {
+                if (wasAtBottom) {
+                    requestedId = null;
+                }
+                wasAtBottom = false;
             }
 
             if (next !== activeRef.current) {
@@ -52,13 +62,21 @@ const useActiveSection = (sectionIds, enabled = true) => {
             }
         };
 
-        root.addEventListener('scroll', schedule, { passive: true });
+        const onFocus = (event) => {
+            if (sectionIds.includes(event.target.id)) {
+                requestedId = event.target.id;
+                schedule();
+            }
+        };
+
+        document.addEventListener('focusin', onFocus);
+        window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', schedule);
 
         let observer = null;
         if (typeof ResizeObserver !== 'undefined') {
             observer = new ResizeObserver(schedule);
-            observer.observe(root);
+            observer.observe(document.documentElement);
             sectionIds.forEach((id) => {
                 const element = document.getElementById(id);
                 if (element) {
@@ -70,7 +88,8 @@ const useActiveSection = (sectionIds, enabled = true) => {
         schedule();
 
         return () => {
-            root.removeEventListener('scroll', schedule);
+            document.removeEventListener('focusin', onFocus);
+            window.removeEventListener('scroll', schedule);
             window.removeEventListener('resize', schedule);
             if (observer) {
                 observer.disconnect();
@@ -79,9 +98,9 @@ const useActiveSection = (sectionIds, enabled = true) => {
                 cancelAnimationFrame(frame);
             }
         };
-    }, [enabled, sectionIds]);
+    }, [sectionIds]);
 
-    return enabled ? activeId : null;
+    return activeId;
 };
 
 export default useActiveSection;
