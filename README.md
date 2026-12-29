@@ -26,6 +26,7 @@ A personal portfolio site showcasing my work, skills, and background as a softwa
 - **Keyboard-operable navigation** with a skip-to-main-content link, static brand name beside the logo, native section links, focus transfer to destination sections, reduced-motion-aware scrolling, and a current-section indicator on desktop and in the mobile menu
 - **Responsive design** optimized desktop-first with mobile scaling
 - **Contact CTA** with direct email (plus copy-to-clipboard action), LinkedIn, and resume download
+- **Visitor signatures** drawn in the browser, replayed beside the portrait signature, exportable as SVG, and stored locally only
 
 ## Project Structure
 
@@ -47,6 +48,11 @@ src/
 ├── Socials.jsx        # Social media icons
 ├── Footer.jsx         # Site footer
 ├── Loading.jsx        # SVG/CSS signature animation
+├── SignHere.jsx       # Visitor signature entry point
+├── SignatureDialog.jsx # Drawing pad, result, and signature actions
+├── DrawnSignature.jsx # Animated visitor signature rendering
+├── signaturePath.js   # Jordan's signature path data
+├── signatureStrokes.js # Signature geometry, timing, export, and storage
 ├── AnimatedBox.jsx    # CSS fade-in wrapper
 └── img/               # Image assets and project previews
 ```

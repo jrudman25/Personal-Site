@@ -1,7 +1,7 @@
 /**
  * Home.jsx
  * The main single-page layout: Hero, Projects, About, Skills, and Contact sections.
- * @version 2026.12.23
+ * @version 2026.12.28
  */
 import React, { useState, useEffect } from 'react';
 import Typography from '@mui/material/Typography';
@@ -21,9 +21,12 @@ import Contact from './Contact';
 import Skills from './Skills';
 import AnimatedBox from './AnimatedBox';
 import Loading from './Loading';
+import DrawnSignature from './DrawnSignature';
+import SignHere from './SignHere';
 import self from './img/myself.webp';
 import scrollToSection from './scrollToSection';
 import visuallyHiddenSx from './visuallyHiddenSx';
+import { loadSignature } from './signatureStrokes';
 
 const credentials = [
     { label: 'Seattle, WA', icon: LocationOn },
@@ -96,8 +99,17 @@ const projectHeadingSx = {
 const Home = () => {
     const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
     const [displayedGreeting, setDisplayedGreeting] = useState('');
+    const [signatureOpen, setSignatureOpen] = useState(false);
+    const [signatureDialogInstance, setSignatureDialogInstance] = useState(0);
+    const [visitorSignature, setVisitorSignature] = useState(() => loadSignature());
+    const [visitorReplayKey, setVisitorReplayKey] = useState(0);
     const greetingText = prefersReducedMotion ? languages[0] : displayedGreeting;
     const showWorkArrow = useMediaQuery('(min-width:600px)');
+
+    const openSignatureDialog = () => {
+        setSignatureDialogInstance((instance) => instance + 1);
+        setSignatureOpen(true);
+    };
 
     useEffect(() => {
         if (prefersReducedMotion) {
@@ -357,7 +369,34 @@ const Home = () => {
                             transform: { xs: 'none', md: 'rotate(2deg)' },
                         }}
                     >
-                        <Loading />
+                        <Loading
+                            onReplay={() => setVisitorReplayKey((key) => key + 1)}
+                            onSignatureClick={openSignatureDialog}
+                        />
+                        {visitorSignature && (
+                            <Box
+                                sx={{
+                                    display: { xs: 'none', md: 'block' },
+                                    position: 'absolute',
+                                    width: '36%',
+                                    left: '7%',
+                                    bottom: '10%',
+                                    zIndex: 3,
+                                    pointerEvents: 'none',
+                                }}
+                            >
+                                <DrawnSignature signature={visitorSignature} replayKey={visitorReplayKey} labelled />
+                            </Box>
+                        )}
+                        <SignHere
+                            open={signatureOpen}
+                            onOpen={openSignatureDialog}
+                            dialogInstance={signatureDialogInstance}
+                            onClose={() => setSignatureOpen(false)}
+                            signature={visitorSignature}
+                            onSave={setVisitorSignature}
+                            onRemove={() => setVisitorSignature(null)}
+                        />
                         <Box
                             component="img"
                             src={self}
