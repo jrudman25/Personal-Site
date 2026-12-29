@@ -27,6 +27,7 @@ A personal portfolio site showcasing my work, skills, and background as a softwa
 - **Responsive design** optimized desktop-first with mobile scaling
 - **Contact CTA** with direct email (plus copy-to-clipboard action), LinkedIn, and resume download
 - **Interactive Seattle skyline** in the footer that follows the real sunrise and sunset in Seattle, with buildings to light up, a Space Needle that launches fireworks, and a passing ferry and airplane
+- **Visitor signatures** drawn in the browser, replayed beside the portrait signature, exportable as SVG, and stored locally only
 
 ## Project Structure
 
@@ -51,6 +52,11 @@ src/
 ├── skylineData.js     # Building outlines and window patterns
 ├── seattleSky.js      # Sun position and time of day in Seattle
 ├── Loading.jsx        # SVG/CSS signature animation
+├── SignHere.jsx       # Visitor signature entry point
+├── SignatureDialog.jsx # Drawing pad, result, and signature actions
+├── DrawnSignature.jsx # Animated visitor signature rendering
+├── signaturePath.js   # Jordan's signature path data
+├── signatureStrokes.js # Signature geometry, timing, export, and storage
 ├── AnimatedBox.jsx    # CSS fade-in wrapper
 └── img/               # Image assets and project previews
 ```
