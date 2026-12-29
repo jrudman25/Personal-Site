@@ -21,6 +21,7 @@ A personal portfolio site showcasing my work, skills, and background as a softwa
 - **Animated greeting** that cycles through multiple languages
 - **Compact work-first hero** with a short headline, supporting line, Resume, GitHub, and email actions, the portrait with the animated signature, and short credentials so selected work follows immediately
 - **Curated projects** with four featured cards (screenshots, evidence, access notes, live and source links, details dialogs with uncropped screenshots that open full-size) and compact expandable rows for more projects
+- **"Explain it like I'm 10" switch** that swaps project copy for plain-language summaries and screenshots for animated chalk drawings
 - **About and skills sections** designed for quick scanning, with skills organized into six icon-led groups
 - **Shared typography** through a local-font MUI theme (Aptos with system fallbacks, no font downloads)
 - **Keyboard-operable navigation** with a skip-to-main-content link, static brand name beside the logo, native section links, focus transfer to destination sections, reduced-motion-aware scrolling, and a current-section indicator on desktop and in the mobile menu
@@ -39,6 +40,8 @@ src/
 ├── NavBar.jsx         # Navigation bar
 ├── NavBarElement.jsx  # NavBar styled component
 ├── Projects.jsx       # Featured project cards and compact rows
+├── ProjectDoodle.jsx  # Chalk drawings for the plain-language mode
+├── SimpleModeSwitch.jsx # Plain-language mode switch
 ├── projectData.js     # Project copy, links, and evidence
 ├── About.jsx          # About section
 ├── AIWork.jsx         # AI workflow column within About

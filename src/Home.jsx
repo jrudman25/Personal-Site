@@ -16,6 +16,7 @@ import GitHub from '@mui/icons-material/GitHub';
 import Description from '@mui/icons-material/Description';
 import Email from '@mui/icons-material/Email';
 import Projects from './Projects';
+import SimpleModeSwitch from './SimpleModeSwitch';
 import About from './About';
 import Contact from './Contact';
 import Skills from './Skills';
@@ -81,6 +82,14 @@ const projectHeadingSx = {
     fontSize: { xs: '2rem', md: '2.8rem' },
     lineHeight: 1.12,
     textAlign: 'left',
+};
+
+const projectHeaderSx = {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 1.25,
     mb: { xs: 2, md: 2.5 },
     borderTop: '1px solid rgba(255,255,255,0.16)',
     pt: { xs: 2, md: 2.5 },
@@ -104,6 +113,7 @@ const Home = () => {
     const [visitorSignature, setVisitorSignature] = useState(() => loadSignature());
     const [visitorReplayKey, setVisitorReplayKey] = useState(0);
     const greetingText = prefersReducedMotion ? languages[0] : displayedGreeting;
+    const [simpleMode, setSimpleMode] = useState(false);
     const showWorkArrow = useMediaQuery('(min-width:600px)');
 
     const openSignatureDialog = () => {
@@ -427,11 +437,14 @@ const Home = () => {
                 sx={{ width: '100%', scrollMarginTop: '96px', mb: { xs: 4, md: 5 }, ...sectionFocusSx }}
             >
                 <AnimatedBox sx={{ maxWidth: '1180px', mx: 'auto', px: { xs: 2, md: 6 }, boxSizing: 'border-box' }}>
-                    <Typography id="projects-heading" component="h2" variant="h3" sx={projectHeadingSx}>
-                        Selected work
-                    </Typography>
+                    <Box sx={projectHeaderSx}>
+                        <Typography id="projects-heading" component="h2" variant="h3" sx={projectHeadingSx}>
+                            Selected work
+                        </Typography>
+                        <SimpleModeSwitch checked={simpleMode} onChange={setSimpleMode} />
+                    </Box>
                 </AnimatedBox>
-                <Projects />
+                <Projects simple={simpleMode} />
             </Box>
 
             {/* ─── ABOUT ─── */}

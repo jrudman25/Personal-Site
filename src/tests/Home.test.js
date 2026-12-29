@@ -7,6 +7,7 @@ import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import Home from '../Home';
+import { featuredProjects, moreProjects } from '../projectData';
 
 const mockMatchMedia = (reducedMotion) => {
     window.matchMedia = jest.fn().mockImplementation((query) => ({
@@ -141,5 +142,36 @@ describe('Home', () => {
         expect(screen.getByRole('link', { name: /Email Jordan/i })).toHaveAttribute('href', 'mailto:jrud25@outlook.com');
         expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/jordan-rudman/');
         expect(screen.getByRole('link', { name: /Download Resume/i })).toHaveAttribute('href', '/Jordan-Rudman-Software-Engineer.pdf');
+    });
+
+    test('switches every project to plain-language copy and back while keeping links', () => {
+        render(<Home />);
+        const projects = [...featuredProjects, ...moreProjects];
+        const toggle = screen.getByRole('switch', { name: "Explain it like I'm 10" });
+
+        expect(toggle).toHaveAttribute('aria-checked', 'false');
+        projects.forEach((project) => {
+            expect(screen.getByText(project.summary)).toBeVisible();
+            expect(screen.queryByText(project.simpleSummary)).not.toBeInTheDocument();
+        });
+
+        fireEvent.click(toggle);
+
+        expect(toggle).toHaveAttribute('aria-checked', 'true');
+        projects.forEach((project) => expect(screen.getByText(project.simpleSummary)).toBeVisible());
+        featuredProjects.forEach((project) => {
+            expect(screen.getByText(project.summary)).not.toBeVisible();
+            expect(screen.queryByRole('list', { name: `Evidence from ${project.title}` })).not.toBeInTheDocument();
+            expect(screen.queryByRole('img', { name: project.imageAlt })).not.toBeInTheDocument();
+            expect(screen.getByRole('button', { name: `${project.title}: Details` })).toBeVisible();
+        });
+        expect(screen.getByRole('link', { name: 'LivePulse: Live app' })).toBeVisible();
+
+        fireEvent.click(toggle);
+
+        projects.forEach((project) => {
+            expect(screen.getByText(project.summary)).toBeVisible();
+            expect(screen.queryByText(project.simpleSummary)).not.toBeInTheDocument();
+        });
     });
 });
