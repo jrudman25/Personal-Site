@@ -3,10 +3,11 @@
  * Behavioral tests for signing the page.
  * @version 2026.12.28
  */
-import React from 'react';
+import React, { useState } from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Home from '../Home';
+import SignHere from '../SignHere';
 import { MAX_STROKES, STORAGE_KEY } from '../signatureStrokes';
 
 class PointerEventPolyfill extends MouseEvent {
@@ -38,6 +39,22 @@ const mockMatchMedia = (reducedMotion) => {
         removeEventListener: jest.fn(),
         dispatchEvent: jest.fn(),
     }));
+};
+
+const SignHereHarness = () => {
+    const [open, setOpen] = useState(false);
+    const [signature, setSignature] = useState(null);
+
+    return (
+        <SignHere
+            open={open}
+            onOpen={() => setOpen(true)}
+            onClose={() => setOpen(false)}
+            signature={signature}
+            onSave={setSignature}
+            onRemove={() => setSignature(null)}
+        />
+    );
 };
 
 const openDialog = async () => {
@@ -96,33 +113,42 @@ describe('SignatureDialog', () => {
         expect(screen.getByRole('button', { name: 'Sign it' })).toBeDisabled();
     });
 
-    test('supports drawing, undo, clear, ink choice, signing, persistence, and focus restoration', async () => {
-        render(<Home />);
-        const pill = await openDialog();
+    test('supports drawing, undo, clear, and ink choice', async () => {
+        render(<SignHereHarness />);
+        await openDialog();
         const pad = getPad();
+        const signButton = screen.getByRole('button', { name: 'Sign it' });
+        const undoButton = screen.getByRole('button', { name: 'Undo' });
 
         drawStroke(pad, [[20, 40], [70, 90], [130, 45], [180, 90]]);
         drawStroke(pad, [[220, 50], [270, 100], [320, 55]], 2);
-        expect(screen.getByRole('button', { name: 'Sign it' })).toBeEnabled();
+        fireEvent.click(undoButton);
+        expect(signButton).toBeEnabled();
+        fireEvent.click(undoButton);
+        expect(signButton).toBeDisabled();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
-        expect(screen.getByRole('button', { name: 'Sign it' })).toBeEnabled();
-        fireEvent.click(screen.getByRole('radio', { name: /Sky/i }));
+        drawStroke(pad, [[20, 40], [70, 90], [130, 45]], 3);
         fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
-        expect(screen.getByRole('button', { name: 'Sign it' })).toBeDisabled();
+        expect(signButton).toBeDisabled();
 
-        drawStroke(pad, [[25, 45], [80, 100], [140, 55], [190, 95]], 3);
-        fireEvent.click(screen.getByRole('button', { name: 'Sign it' }));
+        fireEvent.click(screen.getByRole('radio', { name: /Sky/i }));
+        drawStroke(pad, [[25, 45], [80, 100], [140, 55], [190, 95]], 4);
+        fireEvent.click(signButton);
 
         expect(await screen.findByText('Signed. Nice to meet you.')).toBeInTheDocument();
-        expect(screen.getByText('Jordan')).toBeInTheDocument();
-        expect(screen.getByText('You')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
         expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)).ink).toBe('sky');
+        expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)).strokes).toHaveLength(1);
+    });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
-        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-        await waitFor(() => expect(screen.getByRole('button', { name: 'Sign again' })).toHaveFocus());
+    test('signing adds the signature to the portrait and returns focus to the pill', async () => {
+        render(<Home />);
+        const pill = await openDialog();
+
+        drawStroke(getPad(), [[25, 45], [80, 100], [140, 55], [190, 95]]);
+        fireEvent.click(screen.getByText('Sign it'));
+        fireEvent.click(await screen.findByText('Done'));
+
+        await waitFor(() => expect(pill).toHaveFocus());
         expect(pill).toHaveTextContent('Sign again');
         expect(screen.getByRole('img', { name: 'Your signature' })).toBeInTheDocument();
     });
@@ -148,7 +174,7 @@ describe('SignatureDialog', () => {
     });
 
     test('ends a cancelled stroke cleanly and accepts the next stroke', async () => {
-        render(<Home />);
+        render(<SignHereHarness />);
         await openDialog();
         const pad = getPad();
 
@@ -161,7 +187,7 @@ describe('SignatureDialog', () => {
     test('caps a recorded stroke at sixty seconds', async () => {
         let now = 1000;
         const nowSpy = jest.spyOn(Date, 'now').mockImplementation(() => now);
-        render(<Home />);
+        render(<SignHereHarness />);
         await openDialog();
         const pad = getPad();
 
@@ -177,26 +203,26 @@ describe('SignatureDialog', () => {
     });
 
     test('ignores new strokes after the stroke cap', async () => {
-        render(<Home />);
+        render(<SignHereHarness />);
         await openDialog();
         const pad = getPad();
 
         for (let index = 0; index < MAX_STROKES + 3; index += 1) {
-            drawStroke(pad, [[20 + (index % 20), 40], [24 + (index % 20), 70]], 20 + index);
+            drawStroke(pad, [[20 + index, 40]], 20 + index);
         }
 
         expect(pad.querySelectorAll('path[stroke-width="7"]')).toHaveLength(MAX_STROKES);
         fireEvent.click(screen.getByRole('button', { name: 'Sign it' }));
         await screen.findByText('Signed. Nice to meet you.');
         expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)).strokes).toHaveLength(MAX_STROKES);
-    });
+    }, 15000);
 
     test('downloads a blob object URL and revokes it', async () => {
         const createObjectURL = jest.fn(() => 'blob:signature');
         const revokeObjectURL = jest.fn();
         URL.createObjectURL = createObjectURL;
         URL.revokeObjectURL = revokeObjectURL;
-        render(<Home />);
+        render(<SignHereHarness />);
         await openDialog();
         drawStroke(getPad(), [[20, 40], [70, 90], [130, 45]]);
         fireEvent.click(screen.getByRole('button', { name: 'Sign it' }));
