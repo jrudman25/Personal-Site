@@ -26,6 +26,7 @@ A personal portfolio site showcasing my work, skills, and background as a softwa
 - **Keyboard-operable navigation** with a skip-to-main-content link, static brand name beside the logo, native section links, focus transfer to destination sections, reduced-motion-aware scrolling, and a current-section indicator on desktop and in the mobile menu
 - **Responsive design** optimized desktop-first with mobile scaling
 - **Contact CTA** with direct email (plus copy-to-clipboard action), LinkedIn, and resume download
+- **Interactive Seattle skyline** in the footer that follows the real sunrise and sunset in Seattle, with buildings to light up, a Space Needle that launches fireworks, and a passing ferry and airplane
 
 ## Project Structure
 
@@ -46,6 +47,9 @@ src/
 ├── EmailAction.jsx    # Segmented email + copy-to-clipboard action
 ├── Socials.jsx        # Social media icons
 ├── Footer.jsx         # Site footer
+├── Skyline.jsx        # Interactive Seattle skyline illustration
+├── skylineData.js     # Building outlines and window patterns
+├── seattleSky.js      # Sun position and time of day in Seattle
 ├── Loading.jsx        # SVG/CSS signature animation
 ├── AnimatedBox.jsx    # CSS fade-in wrapper
 └── img/               # Image assets and project previews
